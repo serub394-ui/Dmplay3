@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>🔥 DM PLAY AI Tool • Unified Blue & White</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root {
+--bg-main:#f3f6fb; --bg-grad:linear-gradient(180deg,#eef5ff 0%,#f3f6fb 48%,#f8fafc 100%);
+--card-bg:#fff; --card-border:#e2e8f0; --text-main:#0f172a; --text-muted:#475569;
+--blue-primary:#0284c7; --blue-deep:#1d4ed8; --blue-soft:#eff6ff; --blue-border:#bfdbfe;
+--nav-bg:#fff; --shadow-sm:0 2px 8px rgba(15,23,42,.04); --shadow-md:0 6px 18px rgba(2,132,199,.12);
+--shadow-lg:0 20px 50px rgba(15,23,42,.18);
+--green:#16a34a; --green-light:#dcfce7; --green-border:#bbf7d0;
+--red:#dc2626; --red-light:#fee2e2; --red-border:#fecaca;
+}
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+input,textarea,button,select{user-select:text;-webkit-user-select:text}
+body{width:100vw;height:100dvh;overflow:hidden;background:var(--bg-main);color:var(--text-main);
+font-family:'Inter',sans-serif;display:flex;flex-direction:column}
+
+@keyframes borderFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes liveBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.78)}}
+@keyframes cornerPulse{0%,100%{box-shadow:0 0 0 0 rgba(2,132,199,.35)}50%{box-shadow:0 0 0 6px rgba(2,132,199,0)}}
+@keyframes gridDrift{from{transform:translate(0,0)}to{transform:translate(48px,48px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes injBolt{50%{transform:scale(1.14) rotate(-6deg)}}
+@keyframes successPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);background:#0f172a;color:#38bdf8;
+border:1.5px solid #0284c7;padding:10px 18px;border-radius:30px;font-size:12px;font-weight:700;z-index:99999;
+box-shadow:0 8px 25px rgba(15,23,42,.25);transition:transform .3s;pointer-events:none;white-space:nowrap}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.err{color:#fca5a5;border-color:#dc2626}
+
+.live-corner-pill{position:fixed;top:10px;right:10px;z-index:8000;background:#fff;color:#0f172a;
+border:1.5px solid #93c5fd;border-radius:999px;padding:5px 10px;display:inline-flex;align-items:center;gap:6px;
+font-size:10.5px;font-weight:800;animation:cornerPulse 1.8s infinite;box-shadow:0 4px 14px rgba(2,132,199,.14)}
+.live-blink-dot{width:8px;height:8px;border-radius:50%;background:#0284c7;animation:liveBlink 1s infinite}
+.live-corner-count{color:#0284c7;font-weight:900}
+
+#maintenance-banner{position:fixed;inset:0;z-index:95000;background:rgba(15,23,42,.92);color:#fff;display:none;
+flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#maintenance-banner.show{display:flex}
+.maint-card{max-width:380px;background:#fff;color:#0f172a;border:2px solid #bfdbfe;border-radius:20px;padding:28px 22px}
+.maint-card h2{font-size:22px;font-weight:900;margin:10px 0 8px;color:#0284c7}
+.maint-card p{font-size:13px;color:#475569;line-height:1.55}
+
+/* AUTH SCREEN IN BLUE & WHITE */
+#auth-screen{position:fixed;inset:0;z-index:5000;background:var(--bg-grad);color:#0f172a;font-family:'DM Sans',sans-serif;
+display:flex;align-items:center;justify-content:center;padding:54px 16px 20px;overflow-y:auto}
+.auth-bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(2,132,199,.05) 1px,transparent 1px),
+linear-gradient(90deg,rgba(2,132,199,.05) 1px,transparent 1px);background-size:48px 48px;animation:gridDrift 20s linear infinite;pointer-events:none}
+.auth-card{position:relative;width:100%;max-width:440px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;
+padding:28px 22px 26px;z-index:10;animation:cardIn .7s cubic-bezier(.22,1,.36,1) both;margin:auto;box-shadow:0 10px 32px rgba(15,23,42,.07)}
+.auth-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.auth-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+color:#0284c7;background:#eff6ff;border:1px solid #bfdbfe;border-radius:100px;padding:4px 11px}
+.auth-badge-dot{width:6px;height:6px;background:#0284c7;border-radius:50%;animation:pulseDot 2s ease-in-out infinite}
+.sec-100-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#0369a1;
+background:#e0f2fe;border:1px solid #7dd3fc;border-radius:999px;padding:4px 10px}
+.auth-brand-tag{font-size:12px;font-weight:900;letter-spacing:.08em;color:#0284c7;text-transform:uppercase;margin-bottom:4px}
+.auth-h1{font-family:'Playfair Display',serif;font-size:27px;font-weight:700;line-height:1.15;margin-bottom:6px;color:#0f172a}
+.auth-subtitle{font-size:13px;color:#64748b;margin-bottom:20px;line-height:1.45}
+.auth-form{display:none}.auth-form.active{display:block}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-field{position:relative;margin-bottom:14px}
+.auth-field label{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:6px}
+.auth-field input{width:100%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;color:#0f172a;
+font-family:'DM Sans',sans-serif;font-size:15px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.auth-field input:focus{border-color:#0284c7;background:#fff;box-shadow:0 0 0 3px rgba(2,132,199,.12)}
+.auth-eye{position:absolute;right:4px;bottom:3px;padding:10px;cursor:pointer;color:#64748b;font-size:15px}
+.auth-btn-gold{position:relative;width:100%;padding:14px;min-height:46px;border:none;border-radius:12px;
+background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;
+cursor:pointer;transition:opacity .2s,transform .15s;margin-top:4px;box-shadow:0 4px 14px rgba(2,132,199,.25)}
+.auth-btn-gold:hover{opacity:.95}.auth-btn-gold:active{transform:translateY(1px)}
+.auth-footer-text{text-align:center;font-size:13px;color:#64748b;margin-top:16px}
+.auth-footer-text a{color:#0284c7;text-decoration:none;font-weight:700;cursor:pointer;padding:4px}
+.auth-spinner{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;
+animation:spin .7s linear infinite;margin:0 auto}
+.auth-error-msg{color:#dc2626;font-size:12.5px;text-align:center;margin-top:10px;display:none}
+.strength-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;margin-bottom:12px}
+.strength-seg{height:3px;border-radius:99px;background:#e2e8f0;transition:background .3s}
+.strength-seg.active{background:#0284c7}
+.check-wrap{display:flex;align-items:flex-start;gap:10px;margin:14px 0 18px}
+.check-wrap input{width:17px;height:17px;min-width:17px;accent-color:#0284c7;margin-top:2px;cursor:pointer}
+.check-label{font-size:12.5px;color:#64748b;line-height:1.45}
+.check-label a{color:#0284c7;text-decoration:none;font-weight:600}
+
+#app-screen{display:none;flex-direction:column;width:100%;height:100%;background:var(--bg-grad)}
+.pages-container{flex:1;position:relative;width:100%;overflow:hidden}
+.page{position:absolute;inset:0;width:100%;height:100%;display:none;flex-direction:column;overflow-y:auto;animation:fadeSlideUp .22s ease-out}
+.page.active{display:flex}
+
+/* SETTINGS PAGE IN BLUE & WHITE */
+#page-settings{padding:46px 14px 20px;gap:12px}
+.settings-topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:var(--shadow-sm)}
+.topbar-icon-btn{background:#eff6ff;border:1px solid #bfdbfe;color:#0284c7;font-size:18px;cursor:pointer;position:relative;padding:6px 8px;border-radius:10px}
+.topbar-center{display:flex;align-items:center;gap:8px}
+.topbar-gear{font-size:22px}.topbar-title-wrap h2{font-size:17px;font-weight:800;line-height:1.1;color:#0f172a}
+.topbar-title-wrap p{font-size:11px;color:#64748b}
+.topbar-right{display:flex;align-items:center;gap:6px}
+.notif-badge{position:absolute;top:-4px;right:-4px;background:#0284c7;color:#fff;font-size:9px;font-weight:800;
+width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+.security-strip{background:#eff6ff;border:1px solid #bfdbfe;color:#0369a1;border-radius:14px;padding:10px 12px;
+display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800}
+
+.profile-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:15px;box-shadow:var(--shadow-sm)}
+.profile-top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
+.avatar-wrap{position:relative;width:62px;height:62px;flex-shrink:0}
+.avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #0284c7}
+.profile-info{flex:1;min-width:0}
+.profile-name-row{display:flex;align-items:center;gap:6px}
+.profile-name-row h3{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0f172a}
+.verified-tick{background:#0284c7;color:#fff;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:900;
+display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.profile-contact{font-size:12px;color:#64748b;margin:3px 0 6px}
+.uid-pill{display:inline-block;background:#eff6ff;border:1px solid #bfdbfe;color:#0369a1;font-size:11px;font-weight:700;
+padding:3px 10px;border-radius:20px;cursor:pointer}
+.profile-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+.plan-left{display:flex;align-items:center;gap:10px}
+.plan-crown-box{width:36px;height:36px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;
+display:flex;align-items:center;justify-content:center;font-size:18px;color:#0284c7}
+.plan-label{font-size:11px;color:#64748b}.plan-name{font-size:14px;font-weight:800;color:#0f172a}
+.upgrade-btn{background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:5px;box-shadow:0 3px 10px rgba(2,132,199,.22)}
+
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 10px;display:flex;
+align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left;transition:transform .14s,border-color .2s;box-shadow:var(--shadow-sm)}
+.grid-card:active{transform:scale(.97);border-color:#0284c7}
+.grid-card-left{display:flex;align-items:center;gap:9px;min-width:0}
+.grid-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:#eff6ff;border:1px solid #bfdbfe;color:#0284c7}
+.grid-text{min-width:0}.grid-text h4{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0f172a}
+.grid-text p{font-size:10px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.grid-arrow{color:#94a3b8;font-size:14px;font-weight:700;flex-shrink:0}
+
+.logout-btn-red{width:100%;padding:13px;border-radius:14px;border:1px solid #fecaca;background:#fff;color:#dc2626;
+font-size:14.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow-sm)}
+.logout-btn-red:active{background:#fef2f2}
+
+#page-dmplay{background:#fff;position:relative}
+.webview-top-border{height:4px;width:100%;background:linear-gradient(90deg,#1d4ed8,#0284c7,#38bdf8,#0ea5e9,#1d4ed8);
+background-size:300% 100%;animation:borderFlow 3s linear infinite}
+#site-frame{flex:1;width:100%;border:none;background:#fff}
+
+.std-page{padding:46px 16px 28px;align-items:center;gap:14px}
+.std-card{width:100%;max-width:410px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px;
+display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm)}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.info-row:last-child{border-bottom:none}
+.subpage-header{width:100%;max-width:410px;display:flex;align-items:center;gap:12px}
+.back-btn{background:#fff;border:1px solid #cbd5e1;color:#0f172a;padding:7px 13px;border-radius:11px;
+font-size:13px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm)}
+
+/* HELP & SUPPORT UI (BLUE & WHITE) */
+#subpage-help{background:#f3f6fb}
+.help-hero-card{width:100%;max-width:410px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 18px rgba(15,23,42,.06);border:1px solid #e2e8f0}
+.help-hero-top{display:flex;align-items:flex-start;gap:14px}
+.tg-circle-ic{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0ea5e9);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(14,165,233,.28)}
+.help-hero-text h4{font-size:17px;font-weight:800;color:#0f172a;margin-bottom:5px}
+.help-hero-text p{font-size:12.5px;color:#475569;line-height:1.5}
+.help-hero-text strong{color:#0284c7;font-weight:800}
+.help-tg-bar{margin-top:14px;background:#f0f6ff;border:1px solid #dbeafe;border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.help-tg-left{display:flex;align-items:center;gap:9px;min-width:0}
+.help-tg-meta small{display:block;font-size:10.5px;color:#64748b;font-weight:600}
+.help-tg-meta strong{display:block;font-size:13.5px;color:#0284c7;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.open-tg-btn{background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none;flex-shrink:0}
+
+.help-sec-title{width:100%;max-width:410px;font-size:16px;font-weight:800;color:#0f172a;margin-top:2px}
+.help-grid-2x2{width:100%;max-width:410px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.help-cat-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px 11px;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.04);transition:transform .12s,border-color .15s}
+.help-cat-card:active{transform:scale(.97);border-color:#0284c7}
+.help-cat-left{display:flex;align-items:center;gap:8px;min-width:0}
+.help-cat-ic{width:34px;height:34px;border-radius:50%;background:#eff6ff;color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.help-cat-card span.lbl{font-size:12px;font-weight:700;color:#0f172a;line-height:1.2}
+.help-cat-card span.arr{color:#94a3b8;font-size:14px;font-weight:700;flex-shrink:0}
+
+.still-help-card{width:100%;max-width:410px;background:#eef5ff;border:1px solid #dbeafe;border-radius:18px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.still-left{display:flex;align-items:center;gap:11px;min-width:0}
+.still-ic{width:42px;height:42px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.still-left h5{font-size:14px;font-weight:800;color:#0f172a}
+.still-left p{font-size:11px;color:#475569;margin-top:2px}
+.contact-us-pill{background:#fff;border:1.5px solid #93c5fd;color:#1d4ed8;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0}
+
+.about-hero-banner{width:100%;max-width:410px;background:linear-gradient(135deg,#1d4ed8 0%,#0284c7 100%);color:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 22px rgba(2,132,199,.25)}
+.about-hero-banner h4{font-size:18px;font-weight:900;margin-bottom:4px}
+.about-hero-banner p{font-size:12px;color:#e0f2fe;line-height:1.5}
+.about-long-card{background:#f8fbff;border:1px solid #dbeafe;border-radius:14px;padding:13px 14px}
+.about-long-card h5{font-size:13.5px;font-weight:800;color:#0369a1;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.about-long-card p{font-size:12px;color:#334155;line-height:1.6}
+
+#support-modal{position:fixed;inset:0;z-index:8800;background:rgba(15,23,42,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+#support-modal.show{display:flex}
+.sup-modal-card{width:100%;max-width:390px;background:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow-lg);animation:fadeSlideUp .2s ease-out}
+.sup-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sup-modal-head h3{font-size:16px;font-weight:900;color:#0f172a}
+.sup-textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-family:inherit;font-size:13.5px;outline:none;resize:vertical}
+.sup-textarea:focus{border-color:#0284c7;background:#fff}
+
+.user-ticket-item{background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.user-ticket-top{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.ut-badge{padding:2px 8px;border-radius:999px;font-weight:800;font-size:10px}
+.ut-open{background:#e0f2fe;color:#0369a1}
+.ut-res{background:#dcfce7;color:#15803d}
+.ut-reply{background:#eff6ff;border-left:3px solid #0284c7;padding:6px 9px;border-radius:6px;font-size:11.5px;color:#0f172a;margin-top:2px}
+
+.gift-code-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fbff;border:1px solid #dbeafe;
+border-radius:12px;padding:10px 12px}
+.gift-code-meta{display:flex;flex-direction:column;gap:2px}
+.gift-code-val{font-size:13px;font-weight:800;letter-spacing:.05em;color:#0f172a}
+.gift-code-desc{font-size:11px;color:#64748b}
+.gift-copy-btn{padding:7px 13px;border-radius:9px;border:none;background:#0284c7;color:#fff;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0}
+.gift-copy-btn.claimed{background:#16a34a}
+.gift-hist-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:12px}
+.gift-hist-item:last-child{border-bottom:none}
+
+.pay-hist-card{background:#f8fbff;border:1px solid #dbeafe;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pay-hist-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pay-hist-top b{font-size:13.5px;color:#0f172a}
+.pay-st-pill{padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;text-transform:uppercase}
+.pay-st-approved{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+.pay-st-pending{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
+.pay-st-rejected{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.pay-hist-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:#475569;padding-top:4px;border-top:1px dashed #cbd5e1}
+.pay-hist-grid span strong{color:#0f172a}
+
+.jp-badge{padding:4px 8px;border-radius:10px;font-size:10px;font-weight:900;letter-spacing:.3px;background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;box-shadow:0 2px 8px rgba(2,132,199,.25)}
+
+.stats-banner{width:100%;max-width:410px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:12px 14px;
+display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-sm)}
+.stats-trophy{font-size:34px;flex-shrink:0}
+.stats-banner-text h2{font-size:16px;font-weight:900;color:#0f172a}
+.stats-banner-text h2 span{color:#0284c7}
+.stats-banner-text p{font-size:11px;color:#64748b;margin-top:2px}
+.stats-tabs{width:100%;max-width:410px;display:grid;grid-template-columns:repeat(3,1fr);background:#e0f2fe;border:1px solid #bae6fd;
+border-radius:30px;padding:4px;gap:4px}
+.stats-tab-btn{background:transparent;border:none;color:#0369a1;font-size:11.5px;font-weight:700;padding:8px 4px;border-radius:26px;
+cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;transition:all .2s}
+.stats-tab-btn.active{background:#0284c7;color:#fff;box-shadow:var(--shadow-sm)}
+.history-box-card{width:100%;max-width:410px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:10px 14px;
+box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.hist-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;gap:8px}
+.hist-row:last-child{border-bottom:none}
+.hist-left{display:flex;align-items:center;gap:9px;min-width:0}
+.hist-num-dot{width:28px;height:28px;border-radius:50%;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dot-green{background:linear-gradient(135deg,#0284c7,#1d4ed8)}
+.dot-red{background:linear-gradient(135deg,#0ea5e9,#0369a1)}
+.dot-violet{background:linear-gradient(135deg,#2563eb,#1e40af)}
+.hist-period-wrap{display:flex;flex-direction:column;min-width:0}
+.hist-period-num{font-size:13.5px;font-weight:900;line-height:1.2;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-mode{font-size:10px;color:#64748b;font-weight:600;margin-top:2px}
+.hist-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.hist-pill{padding:4px 9px;border-radius:20px;font-size:10.5px;font-weight:800;color:#fff;min-width:62px;text-align:center}
+.pill-big{background:#1d4ed8}.pill-small{background:#0284c7}
+.wl-badge{padding:4px 8px;border-radius:10px;font-size:10px;font-weight:900;letter-spacing:.4px}
+.wl-win{background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc}
+.wl-loss{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.ana-box{background:#f8fbff;border:1px solid #dbeafe;border-radius:14px;padding:12px 10px;text-align:center}
+.ana-val{font-size:20px;font-weight:900;margin-top:4px;color:#0284c7}
+.ana-lbl{font-size:11px;color:#64748b;font-weight:700}
+
+#page-injector{padding:42px 0 0!important;background:#f3f6fb;overflow-y:auto}
+.inj-app{width:100%;max-width:480px;margin:0 auto;min-height:100%;position:relative;overflow:hidden;
+padding:10px 10px 18px;display:flex;flex-direction:column;gap:10px;background:var(--bg-grad);color:#0f172a}
+.inj-card{position:relative;border-radius:14px;border:1px solid #e2e8f0;background:#fff;box-shadow:var(--shadow-sm)}
+.inj-card.soft-blue{border-color:#bfdbfe;background:#f0f6ff}
+.inj-header{display:grid;grid-template-columns:74px 1fr 78px;gap:7px;height:44px}
+.inj-back{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:13px;cursor:pointer;color:#0f172a}
+.inj-title{display:flex;align-items:center;justify-content:center;gap:6px}
+.inj-title .bolt{font-size:20px;color:#0284c7;animation:injBolt 1.4s ease-in-out infinite}
+.inj-title h1{font-size:14px;line-height:1;font-weight:900;white-space:nowrap;color:#0f172a}
+.inj-title h1 span{color:#0284c7}
+.inj-title small{font-size:8px;color:#64748b;display:block;margin-top:2px;white-space:nowrap}
+.inj-badge{display:flex;align-items:center;justify-content:center;gap:3px;font-size:9px;font-weight:800;color:#0284c7;line-height:1.05}
+.inj-premium{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:8px;padding:10px}
+.inj-medal{width:64px;height:64px;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;box-shadow:0 6px 16px rgba(2,132,199,.25)}
+.inj-medal div{text-align:center;font-weight:900;line-height:1;font-size:11px}
+.inj-medal div i{font-style:normal;display:block;font-size:16px}
+.inj-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-weight:800;font-size:11.5px;
+color:#0369a1;background:#eff6ff;border:1px solid #bfdbfe}
+.inj-pill b{background:#0284c7;color:#fff;border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-size:9px}
+.inj-pinfo p{font-size:10.5px;margin-top:4px;color:#64748b;white-space:nowrap}
+.inj-btn-gold{padding:8px 11px;border-radius:10px;font-weight:800;font-size:10.5px;color:#fff;border:none;
+background:linear-gradient(90deg,#1d4ed8,#0284c7);box-shadow:0 3px 10px rgba(2,132,199,.22);cursor:pointer}
+.inj-status{padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.inj-status .top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px}
+.inj-active-pill{background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 10px;font-weight:800;font-size:11px;color:#0284c7}
+.inj-active-pill.inactive{background:#f1f5f9;border-color:#cbd5e1;color:#64748b}
+.inj-status .row{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:6px;border-top:1px solid #f1f5f9;padding-top:7px}
+.inj-status .col{display:flex;align-items:center;gap:5px;font-size:10px;line-height:1.2}
+.inj-status .col b{display:block;color:#0284c7;font-size:11px}
+.inj-sep{width:1px;height:22px;background:#e2e8f0}
+.inj-btn-renew{padding:7px 10px;border-radius:999px;border:1px solid #bfdbfe;color:#0284c7;font-weight:800;font-size:10px;
+background:#eff6ff;display:flex;gap:4px;align-items:center;cursor:pointer}
+.inj-mid{display:grid;grid-template-columns:104px 1fr 104px;gap:6px;align-items:stretch}
+.inj-panel{padding:8px 6px;display:flex;flex-direction:column;gap:5px}
+.inj-panel h3{font-size:11px;display:flex;align-items:center;gap:4px;white-space:nowrap;color:#0f172a}
+.inj-timer-btn{flex:1;display:flex;align-items:center;gap:5px;width:100%;padding:7px;border-radius:8px;background:#f8fafc;
+border:1px solid #e2e8f0;color:#0f172a;font-weight:800;font-size:12px;cursor:pointer}
+.inj-timer-btn.sel{background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;border-color:#0284c7;box-shadow:0 3px 10px rgba(2,132,199,.22)}
+.inj-timer-btn .tick{margin-left:auto;display:none;background:#fff;color:#0284c7;border-radius:50%;width:14px;height:14px;
+align-items:center;justify-content:center;font-size:9px;font-weight:900}
+.inj-timer-btn.sel .tick{display:flex}
+.inj-power-wrap{display:flex;align-items:center;justify-content:center}
+.inj-power{width:118px;height:118px;border-radius:50%;position:relative;border:0;color:#0f172a;display:flex;flex-direction:column;
+align-items:center;justify-content:center;background:#fff;cursor:pointer;box-shadow:var(--shadow-md)}
+.inj-power::before{content:"";position:absolute;inset:-3px;border-radius:50%;
+background:conic-gradient(from 0deg,#0284c7,transparent 25%,#0284c7 50%,transparent 75%,#0284c7);
+-webkit-mask:radial-gradient(circle,transparent 68%,#000 70%);mask:radial-gradient(circle,transparent 68%,#000 70%);
+animation:spin 3.5s linear infinite}
+.inj-power .inner{position:absolute;inset:6px;border-radius:50%;border:3px solid #0284c7;box-shadow:0 0 14px rgba(2,132,199,.22)}
+.inj-power .bolt{font-size:24px;z-index:1;color:#0284c7;animation:injBolt 1.2s ease-in-out infinite}
+.inj-power .on{font-size:22px;font-weight:900;color:#0284c7;z-index:1;line-height:1}
+.inj-power small{z-index:1;font-size:9px;margin-top:3px;color:#64748b}
+.inj-power.off::before{background:conic-gradient(from 0deg,#94a3b8,transparent 25%,#94a3b8 50%,transparent 75%,#94a3b8)}
+.inj-power.off .inner{border-color:#cbd5e1;box-shadow:none}
+.inj-power.off .on{color:#64748b}
+.inj-qa{flex:1;width:100%;border-radius:8px;font-weight:700;font-size:10px;color:#fff;border:none;
+display:flex;align-items:center;gap:4px;justify-content:center;padding:6px 4px;cursor:pointer}
+.inj-qa.p{background:#1d4ed8}.inj-qa.b{background:#0284c7}.inj-qa.g{background:#0369a1}.inj-qa.o{background:#0ea5e9}
+.inj-bottom{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.inj-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;
+font-size:9px;line-height:1.15;padding:8px 4px;cursor:pointer;color:#0f172a}
+.inj-tile .ic{font-size:18px;margin-bottom:3px;color:#0284c7}
+.inj-tile small{font-weight:400;font-size:8px;display:block;color:#64748b}
+
+#plan-modal{position:fixed;inset:0;z-index:8500;background:rgba(15,23,42,.55);backdrop-filter:blur(8px);
+display:none;align-items:center;justify-content:center;padding:16px}
+#plan-modal.show{display:flex}
+.plan-modal-card{width:100%;max-width:400px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:0;
+color:#0f172a;box-shadow:var(--shadow-lg);max-height:92dvh;overflow-y:auto;position:relative}
+.pm-header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 12px;border-bottom:1px solid #f1f5f9;
+position:sticky;top:0;background:#fff;z-index:10;border-radius:22px 22px 0 0}
+.pm-header h3{font-size:17px;font-weight:900;display:flex;align-items:center;gap:6px}
+.pm-close{background:#eff6ff;border:1px solid #bfdbfe;color:#0284c7;width:28px;height:28px;border-radius:50%;font-size:14px;font-weight:700;cursor:pointer;
+display:flex;align-items:center;justify-content:center}
+.pm-steps{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 18px 4px}
+.pm-step-dot{width:8px;height:8px;border-radius:50%;background:#dbeafe;transition:all .3s}
+.pm-step-dot.active{background:#0284c7;width:22px;border-radius:99px}
+.pm-step-dot.done{background:#0284c7}
+.pm-step-line{width:24px;height:1.5px;background:#e2e8f0}
+.pm-step-content{padding:10px 18px 18px}
+.pm-step-pane{display:none;animation:fadeSlideUp .25s ease-out}
+.pm-step-pane.active{display:block}
+.pm-section-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:10px;margin-top:4px}
+.plan-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.plan-opt{background:#f8fbff;border:1.5px solid #dbeafe;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;
+transition:all .2s;position:relative;overflow:hidden}
+.plan-opt.selected{background:#eff6ff;border-color:#0284c7;box-shadow:0 0 0 3px rgba(2,132,199,.12)}
+.plan-opt.selected::before{content:'✓';position:absolute;top:6px;right:8px;background:#0284c7;color:#fff;width:16px;height:16px;
+border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.plan-opt .p-name{font-size:12px;font-weight:800;margin-bottom:2px}
+.plan-opt .p-price{font-size:18px;font-weight:900;margin:2px 0;color:#0284c7}
+.plan-opt .p-dur{font-size:10px;color:#64748b;font-weight:600}
+.plan-opt .p-badge{position:absolute;top:0;left:0;background:#0284c7;color:#fff;font-size:8px;font-weight:800;padding:2px 8px;border-radius:0 0 8px 0}
+.pm-summary{background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.pm-summary-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:4px 0}
+.pm-summary-row.total{border-top:1px dashed #cbd5e1;margin-top:6px;padding-top:8px;font-size:14px;font-weight:900}
+.pm-summary-row.total span:last-child{color:#0284c7;font-size:16px}
+.pm-summary-row span:first-child{color:#64748b}.pm-summary-row span:last-child{font-weight:700}
+
+.qr-pay-box{background:#f8fbff;border:1.5px solid #dbeafe;border-radius:14px;padding:14px 12px;margin-bottom:12px;
+display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.qr-pay-title{font-size:12px;font-weight:800;color:#0f172a}
+.qr-pay-sub{font-size:11px;color:#64748b}
+.qr-frame{width:180px;height:180px;background:#fff;border:1.5px solid #bfdbfe;border-radius:14px;padding:10px;
+display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm)}
+.qr-frame canvas,.qr-frame img{width:158px!important;height:158px!important;display:block;border-radius:6px}
+.qr-amt-chip{background:#eff6ff;border:1px solid #bfdbfe;color:#0369a1;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px}
+
+.pm-btn-primary{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;font-weight:900;font-size:14px;
+cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity .2s,transform .15s;margin-bottom:8px;text-decoration:none;text-align:center}
+.pm-btn-primary:hover{opacity:.95}.pm-btn-primary:active{transform:scale(.98)}
+.pm-btn-primary.green{background:linear-gradient(90deg,#0369a1,#0284c7)}
+.pm-btn-secondary{width:100%;padding:11px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;
+font-weight:800;font-size:13px;cursor:pointer}
+.utr-input-wrap{margin-bottom:10px}
+.utr-input-wrap label{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#64748b;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.utr-count{font-size:11px;font-weight:800;color:#0284c7}
+.utr-input{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;font-size:15px;
+font-weight:700;outline:none;transition:border-color .2s;letter-spacing:.12em}
+.utr-input:focus{border-color:#0284c7}
+.utr-input.error{border-color:#dc2626}
+.utr-error{color:#dc2626;font-size:11px;font-weight:600;margin-top:4px;display:none}
+.utr-error.show{display:block}
+.pm-info-note{font-size:10.5px;color:#64748b;text-align:center;line-height:1.5;margin-top:8px;display:flex;align-items:flex-start;gap:5px;justify-content:center}
+.pm-success-pane{text-align:center;padding:20px 0 10px}
+.pm-success-icon{width:70px;height:70px;border-radius:50%;background:#eff6ff;border:2px solid #bfdbfe;display:flex;align-items:center;
+justify-content:center;margin:0 auto 16px;font-size:34px;animation:successPop .5s cubic-bezier(.22,1,.36,1)}
+.pm-success-title{font-size:20px;font-weight:900;margin-bottom:6px}
+.pm-success-sub{font-size:13px;color:#64748b;margin-bottom:16px;line-height:1.5}
+.pm-success-details{background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:12px;margin-bottom:16px;text-align:left}
+.pm-success-details .row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0}
+.pm-success-details .row span:first-child{color:#64748b}
+.pm-success-details .row span:last-child{font-weight:700}
+.pm-loading{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;
+animation:spin .7s linear infinite}
+.pm-loading.show{display:inline-block}
+
+#overlay-wrapper{position:fixed;top:72px;right:14px;z-index:2500;width:176px;touch-action:none;display:none}
+.injector-card{width:100%;position:relative;border-radius:18px;padding:10px 9px 9px;background:#fff;display:flex;flex-direction:column;
+gap:6px;overflow:hidden;color:#0f172a;box-shadow:0 10px 28px rgba(2,132,199,.18);border:1.5px solid #93c5fd}
+.inj-close-btn{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:#eff6ff;border:1px solid #bfdbfe;
+color:#0284c7;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+.inj-head{display:flex;align-items:center;gap:6px;padding-right:20px;cursor:grab;background:#f0f6ff;padding:6px;border-radius:12px;border:1px solid #dbeafe}
+.inj-head:active{cursor:grabbing}
+.inj-emblem{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;font-size:13px;box-shadow:0 3px 8px rgba(2,132,199,.25)}
+.inj-title-area{flex:1;text-align:left;min-width:0}
+.inj-title-text{font-size:10.5px;font-weight:900;letter-spacing:.2px;line-height:1.1;white-space:nowrap;color:#0f172a}
+.inj-title-text span{color:#0284c7}
+.inj-sub-pill{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:999px;background:#fff;border:1px solid #bfdbfe;
+font-size:8px;font-weight:800;color:#0369a1}
+
+.inj-sound-corner-btn{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:#eff6ff;
+border:1px solid #93c5fd;color:#0284c7;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6}
+.inj-sound-corner-btn.muted{background:#f1f5f9;border-color:#cbd5e1;color:#64748b}
+
+.info-unified{display:grid;grid-template-columns:1fr 1fr 1fr;background:#f8fbff;border:1px solid #dbeafe;border-radius:10px;padding:5px 2px}
+.info-col{display:flex;align-items:center;justify-content:center;position:relative}
+.info-col:not(:last-child)::after{content:"";position:absolute;right:0;top:15%;height:70%;width:1px;background:#dbeafe}
+.info-txt{text-align:center}.info-txt small{display:block;font-size:6.5px;color:#64748b;line-height:1}
+.info-txt b{font-size:8.5px;font-weight:900;color:#0f172a}
+.info-txt b.blue-num{color:#0284c7}
+
+.pred-wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:center;margin:1px 0}
+.pred-btn{height:36px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;
+font-size:10px;letter-spacing:.4px;transition:all .25s;border:1.5px solid #bfdbfe;background:#eff6ff;color:#0369a1}
+.pred-btn.dimmed{opacity:.42;background:#f8fafc;color:#64748b;border-color:#e2e8f0;transform:scale(.96)}
+.pred-btn.highlighted{opacity:1;background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;border-color:#0284c7;transform:scale(1.03);box-shadow:0 4px 12px rgba(2,132,199,.28)}
+.pred-btn .tri{font-size:7px}
+.pred-circle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;z-index:3;
+display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;background:#fff;border:2px solid #0284c7;color:#0284c7;box-shadow:0 2px 8px rgba(2,132,199,.18)}
+
+.backup-pill{margin:0 auto;padding:3px 10px;border-radius:999px;background:#eff6ff;border:1px solid #bfdbfe;font-size:8.5px;font-weight:800;
+display:flex;align-items:center;gap:3px;color:#0369a1}
+.backup-pill b{color:#1d4ed8;font-size:9.5px}
+
+.sys-box{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 7px;border-radius:10px;background:#f8fbff;border:1px solid #dbeafe}
+.sys-left{display:flex;align-items:center;gap:5px;min-width:0}
+.sys-left .ic{font-size:12px;color:#0284c7}
+.sys-left b{display:block;font-size:8px;white-space:nowrap;color:#0f172a}
+.sys-left small{display:block;font-size:6.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:86px}
+.status-chip-blue{background:#eff6ff;border:1px solid #bfdbfe;color:#0284c7;padding:2px 6px;border-radius:999px;font-size:6.5px;font-weight:800;white-space:nowrap}
+
+.cta-btn{width:100%;padding:6px;border-radius:999px;border:none;background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;font-size:9px;font-weight:800;
+display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;box-shadow:0 3px 10px rgba(2,132,199,.22)}
+.footer-note{text-align:center;font-size:7.5px;font-weight:700;color:#0284c7;display:flex;align-items:center;justify-content:center;gap:4px}
+.footer-note::before,.footer-note::after{content:"";height:1px;width:14px;background:#bfdbfe}
+.hidden{display:none!important}
+
+/* BOTTOM NAV IN BLUE & WHITE */
+.bottom-nav{height:64px;background:#fff;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(2,1fr);z-index:3000;box-shadow:0 -2px 10px rgba(15,23,42,.04)}
+.nav-btn{background:transparent;border:none;color:#64748b;display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:4px;font-size:11px;font-weight:700;cursor:pointer;position:relative}
+.nav-btn .nav-icon{font-size:18px}
+.nav-btn.active{color:#0284c7;background:#f0f6ff}
+.nav-btn.active::after{content:'';position:absolute;bottom:0;left:22%;width:56%;height:3px;background:#0284c7;border-radius:3px 3px 0 0}
+
+/* UNIFIED BLUE & WHITE ADMIN OVERLAY */
+#unified-admin-overlay{position:fixed;inset:0;z-index:90000;background:var(--bg-grad);display:none;flex-direction:column;overflow-y:auto}
+#unified-admin-overlay.show{display:flex}
+.ua-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow-sm)}
+.ua-pills{display:flex;gap:7px;padding:10px 14px 4px;overflow-x:auto;scrollbar-width:none;max-width:720px;margin:0 auto;width:100%}
+.ua-pills::-webkit-scrollbar{display:none}
+.ua-pill{background:#fff;border:1px solid #cbd5e1;color:#475569;padding:7px 12px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ua-pill.active{background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;border-color:#0284c7}
+.ua-body{padding:10px 14px 40px;max-width:720px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:12px}
+.ua-pane{display:none;flex-direction:column;gap:12px;animation:fadeSlideUp .2s ease-out}
+.ua-pane.active{display:flex}
+.ua-card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:15px;box-shadow:var(--shadow-sm)}
+.ua-card h3{font-size:14.5px;font-weight:800;color:#0f172a;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.ua-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ua-kpi{background:#f8fbff;border:1px solid #dbeafe;border-radius:14px;padding:12px}
+.ua-kpi small{display:block;font-size:10.5px;font-weight:700;color:#64748b}
+.ua-kpi b{display:block;font-size:22px;font-weight:900;color:#0284c7;margin-top:3px}
+.ua-item{background:#f8fbff;border:1px solid #dbeafe;border-radius:13px;padding:11px 12px;margin-bottom:9px;display:flex;flex-direction:column;gap:8px}
+.ua-item:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+<div id="toast">Notification</div>
+
+<div id="maintenance-banner">
+<div class="maint-card">
+<div style="font-size:40px">🛠️</div>
+<h2>Maintenance Mode</h2>
+<p id="maint-message-text">DM PLAY is currently undergoing scheduled maintenance. Please check back shortly.</p>
+</div>
+</div>
+
+<div class="live-corner-pill" id="live-users-corner">
+<span class="live-blink-dot"></span>
+<span>LIVE:</span>
+<span class="live-corner-count" id="live-users-count">2,482</span>
+</div>
+
+<div id="auth-screen">
+<div class="auth-bg-grid"></div>
+<div class="auth-card">
+<div class="auth-top-row">
+<div class="auth-badge"><span class="auth-badge-dot"></span><span id="badgeText">Create account</span></div>
+<div class="sec-100-badge">🛡️ 100% Security</div>
+</div>
+<div class="auth-brand-tag" id="auth-brand-tag">⚡ DM PLAY OFFICIAL</div>
+<h1 class="auth-h1" id="authHeading">DM PLAY<br>Account Access.</h1>
+<p class="auth-subtitle" id="authSubheading">One registration per mobile number • Unlimited logins • 100% protected session.</p>
+
+<form class="auth-form active" id="formRegister">
+<div class="auth-row">
+<div class="auth-field"><label>First name</label><input type="text" id="regFirst" placeholder="First name" required></div>
+<div class="auth-field"><label>Last name</label><input type="text" id="regLast" placeholder="Last name" required></div>
+</div>
+<div class="auth-field"><label>Mobile number</label>
+<input type="tel" id="regMobile" placeholder="10-digit mobile" maxlength="10" inputmode="numeric" pattern="[0-9]{10}"
+oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" required></div>
+<div class="auth-field" style="margin-bottom:6px"><label>Password</label>
+<input type="password" placeholder="Min. 8 characters" id="regPass" oninput="updateStrength(this.value)" required>
+<span class="auth-eye" onclick="togglePass('regPass')">👁</span></div>
+<div class="strength-bar">
+<div class="strength-seg" id="s1"></div><div class="strength-seg" id="s2"></div>
+<div class="strength-seg" id="s3"></div><div class="strength-seg" id="s4"></div>
+</div>
+<div class="check-wrap">
+<input type="checkbox" id="terms">
+<label class="check-label" for="terms">I agree to DM PLAY's <a href="#">Terms of Service</a> and <a href="#">100% Privacy & Security</a></label>
+</div>
+<button class="auth-btn-gold" type="submit" id="regBtn"><span id="regBtnText">Create DM PLAY Account</span>
+<div class="auth-spinner" id="regSpinner"></div></button>
+<div class="auth-error-msg" id="regError"></div>
+<p class="auth-footer-text">Already registered with DM PLAY? <a onclick="switchTab('login')">Sign in</a></p>
+</form>
+
+<form class="auth-form" id="formLogin">
+<div class="auth-field"><label>Mobile number</label>
+<input type="tel" id="loginMobile" placeholder="10-digit mobile" maxlength="10" inputmode="numeric" pattern="[0-9]{10}"
+oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" required></div>
+<div class="auth-field" style="margin-bottom:8px"><label>Password</label>
+<input type="password" placeholder="Your password" id="loginPass" required>
+<span class="auth-eye" onclick="togglePass('loginPass')">👁</span></div>
+<button class="auth-btn-gold" type="submit" id="loginBtn"><span id="loginBtnText">Sign In to DM PLAY</span>
+<div class="auth-spinner" id="loginSpinner"></div></button>
+<div class="auth-error-msg" id="loginError"></div>
+<p class="auth-footer-text">New mobile number? <a onclick="switchTab('register')">Register once</a></p>
+</form>
+</div>
+</div>
+
+<div id="app-screen">
+<div class="pages-container">
+
+<div class="page" id="page-injector">
+<div class="inj-app">
+<div class="inj-header">
+<div class="inj-card inj-back" data-back="page-settings"><em>←</em> Back</div>
+<div class="inj-card inj-title">
+<span class="bolt">⚡</span>
+<div><h1 id="inj-app-title">DM <span>PLAY INJECTOR</span></h1><small>100% Security • 30S / 1M / 3M / 5M</small></div>
+</div>
+<div class="inj-card soft-blue inj-badge"><span>💎</span><span id="inj-top-badge">Free<br>User</span></div>
+</div>
+
+<div class="inj-card soft-blue inj-premium">
+<div class="inj-medal"><div><i>⚡</i>DM<br>PLAY</div></div>
+<div class="inj-pinfo">
+<span class="inj-pill" id="inj-med-pill">Free Plan <b>!</b></span>
+<p id="inj-plan-label">📅 Plan: No Active Plan</p>
+<p id="inj-valid-label">⏱️ Valid Till: Buy Plan to Activate</p>
+</div>
+<button class="inj-btn-gold" id="inj-plan-details">Plan Details ›</button>
+</div>
+
+<div class="inj-card inj-status">
+<div class="top">
+<div>📶 System Plan Status</div>
+<div class="inj-active-pill inactive" id="inj-status-pill">INACTIVE</div>
+</div>
+<div class="row">
+<div class="col"><span>💠</span><div><b id="inj-sys-plan">No Plan</b>Buy to Unlock</div></div>
+<div class="inj-sep"></div>
+<div class="col"><span>📅</span><div>Validity<b id="inj-sys-valid" style="color:#0f172a">--</b></div></div>
+<button class="inj-btn-renew" id="inj-renew-btn"><span>🔄</span> Renew</button>
+</div>
+</div>
+
+<div class="inj-mid">
+<div class="inj-card inj-panel">
+<h3>🕒 Select Timer</h3>
+<button class="inj-timer-btn" data-sec="30" data-api="WinGo_30S" data-label="30 Seconds">⏱️ 30S <span class="tick">✓</span></button>
+<button class="inj-timer-btn sel" data-sec="60" data-api="WinGo_1M" data-label="1 Minute">⏱️ 1M <span class="tick">✓</span></button>
+<button class="inj-timer-btn" data-sec="180" data-api="WinGo_3M" data-label="3 Minutes">⏱️ 3M <span class="tick">✓</span></button>
+<button class="inj-timer-btn" data-sec="300" data-api="WinGo_5M" data-label="5 Minutes">⏱️ 5M <span class="tick">✓</span></button>
+</div>
+
+<div class="inj-power-wrap">
+<button class="inj-power off" id="circle-power-btn">
+<div class="inner"></div>
+<div class="bolt">⚡</div>
+<div class="on" id="power-text">LOCKED</div>
+<small id="power-sub">Buy Plan to Unlock</small>
+</button>
+</div>
+
+<div class="inj-card soft-blue inj-panel">
+<h3>🚀 Quick Actions</h3>
+<button class="inj-qa p" data-subpage="page-stats">📊 View Stats</button>
+<button class="inj-qa b" data-subpage="page-stats">🕘 View History</button>
+<button class="inj-qa g" data-subpage="subpage-help">🎧 Help & Support</button>
+<button class="inj-qa o" data-subpage="subpage-notifications">🎁 Gift & Alerts</button>
+</div>
+</div>
+
+<div class="inj-bottom">
+<div class="inj-card inj-tile" data-subpage="subpage-privacy"><span class="ic">🛡️</span>100% Game<br>Security</div>
+<div class="inj-card inj-tile" data-subpage="subpage-help"><span class="ic">🎧</span><span id="inj-support-handle">@Dmplay<br>official</span></div>
+<div class="inj-card soft-blue inj-tile" id="tile-premium"><span class="ic">💎</span>Get Premium<br>Benefits</div>
+<div class="inj-card inj-tile" data-subpage="subpage-about"><span class="ic">ℹ️</span>About App<small id="inj-app-version">Version 7.0.0</small></div>
+</div>
+</div>
+</div>
+
+<div class="page" id="page-dmplay">
+<div class="webview-top-border"></div>
+<iframe id="site-frame" src="https://www.dmplay20.com/#/register?invitationCode=95532812086"
+allow="clipboard-read; clipboard-write"></iframe>
+</div>
+
+<div class="page std-page" id="page-stats">
+<div class="subpage-header">
+<button class="back-btn" data-back="page-settings">← Back</button>
+<div style="font-size:17px;font-weight:800">📊 LIVE STATS & PAY HISTORY</div>
+</div>
+<div class="stats-banner">
+<div class="stats-trophy">🏆</div>
+<div class="stats-banner-text"><h2>COLOR <span>HISTORY & JACKPOT</span></h2><p>5-Digit Period • Jackpot Win • Pay Plan History</p></div>
+</div>
+<div class="stats-tabs">
+<button class="stats-tab-btn active" data-stab="history">🕒 History</button>
+<button class="stats-tab-btn" data-stab="analysis">◔ Analysis</button>
+<button class="stats-tab-btn" data-stab="payhistory">💳 Pay Plans</button>
+</div>
+<div class="history-box-card" id="history-list">
+<p style="font-size:12px;color:#64748b;text-align:center;padding:14px 0">Loading 5-digit period & jackpot history...</p>
+</div>
+<div class="history-box-card" id="analysis-panel" style="display:none;padding:14px">
+<div class="analytics-grid">
+<div class="ana-box"><div class="ana-lbl">TOTAL WINS</div><div class="ana-val" id="ana-wins">0</div></div>
+<div class="ana-box"><div class="ana-lbl">TOTAL LOSS</div><div class="ana-val" id="ana-loss">0</div></div>
+<div class="ana-box"><div class="ana-lbl">WIN RATE</div><div class="ana-val" id="ana-rate">0%</div></div>
+<div class="ana-box"><div class="ana-lbl">BIG / SMALL</div><div class="ana-val" id="ana-bs" style="font-size:15px">0 / 0</div></div>
+</div>
+<div style="font-size:11px;color:#64748b;text-align:center">Live WinGo API Accuracy & Jackpot Summary</div>
+</div>
+<div class="history-box-card" id="pay-history-panel" style="display:none;padding:12px;gap:10px">
+<div style="font-size:13.5px;font-weight:800;color:#0f172a">💳 Purchased Plans History</div>
+<div id="pay-plan-history-list" style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:12px;color:#64748b;text-align:center;padding:10px 0">No plan purchase records yet.</p>
+</div>
+</div>
+</div>
+
+<div class="page active" id="page-settings">
+<div class="settings-topbar">
+<button class="topbar-icon-btn" id="btn-home-nav">🏠</button>
+<div class="topbar-center">
+<span class="topbar-gear">⚙️</span>
+<div class="topbar-title-wrap"><h2 id="settings-app-title">DM PLAY Settings</h2><p>Manage Account & Security</p></div>
+</div>
+<div class="topbar-right">
+<button class="topbar-icon-btn" data-subpage="subpage-notifications">🔔<span class="notif-badge" id="topbar-notif-badge">3</span></button>
+</div>
+</div>
+
+<div class="security-strip">
+<span>🛡️ DM PLAY GAME SECURITY: 100% PROTECTED</span>
+<span style="background:#0284c7;color:#fff;padding:2px 8px;border-radius:999px;font-size:10px">VERIFIED</span>
+</div>
+
+<div class="profile-card">
+<div class="profile-top">
+<div class="avatar-wrap">
+<img class="avatar-img" src="https://i.ibb.co/9mZ8T08S/IMG-20261031-231652-213.jpg" alt="Profile"
+onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+</div>
+<div class="profile-info">
+<div class="profile-name-row"><h3 id="card-user-name">DM PLAY Official</h3><span class="verified-tick">✓</span></div>
+<div class="profile-contact" id="card-user-mobile">+91 0000000000</div>
+<span class="uid-pill" id="copy-uid-btn">UID: <span id="card-user-uid">678900</span></span>
+</div>
+</div>
+<div class="profile-bottom">
+<div class="plan-left">
+<div class="plan-crown-box">💎</div>
+<div><div class="plan-label">Your Plan:</div><div class="plan-name" id="settings-plan-name">Free Plan (Inactive)</div></div>
+</div>
+<button class="upgrade-btn" id="btn-upgrade">💎 Upgrade</button>
+</div>
+</div>
+
+<div class="settings-grid">
+<button class="grid-card" data-subpage="page-injector">
+<div class="grid-card-left"><div class="grid-icon">⚡</div><div class="grid-text"><h4>Injector</h4><p>AI Control & Timer</p></div></div><span class="grid-arrow">›</span>
+</button>
+<button class="grid-card" data-subpage="subpage-notifications">
+<div class="grid-card-left"><div class="grid-icon">🎁</div><div class="grid-text"><h4>Gift & Alerts</h4><p>Copy codes & alerts</p></div></div><span class="grid-arrow">›</span>
+</button>
+<button class="grid-card" data-subpage="subpage-help">
+<div class="grid-card-left"><div class="grid-icon">🎧</div><div class="grid-text"><h4>Help & Support</h4><p id="grid-support-text">@Dmplayofficial</p></div></div><span class="grid-arrow">›</span>
+</button>
+<button class="grid-card" data-subpage="page-stats">
+<div class="grid-card-left"><div class="grid-icon">📄</div><div class="grid-text"><h4>History & Plans</h4><p>Jackpot & Pay history</p></div></div><span class="grid-arrow">›</span>
+</button>
+<button class="grid-card" data-subpage="subpage-privacy">
+<div class="grid-card-left"><div class="grid-icon">🛡️</div><div class="grid-text"><h4>Privacy & Security</h4><p>100% Game Security</p></div></div><span class="grid-arrow">›</span>
+</button>
+<button class="grid-card" data-subpage="subpage-about">
+<div class="grid-card-left"><div class="grid-icon">ℹ️</div><div class="grid-text"><h4>About App</h4><p>Complete detailed guide</p></div></div><span class="grid-arrow">›</span>
+</button>
+</div>
+
+<button class="logout-btn-red" id="btn-logout">🚪 Logout</button>
+</div>
+
+<div class="page std-page" id="subpage-notifications">
+<div class="subpage-header"><button class="back-btn" data-back="page-settings">← Back</button><h3 style="font-size:17px">🎁 Gift Codes & Alerts</h3></div>
+<div class="std-card">
+<div class="info-row"><span>Floating AI Box</span>
+<button id="toggle-float-btn" style="padding:6px 14px;border-radius:14px;border:none;background:#0284c7;color:#fff;font-weight:800;cursor:pointer">ON</button></div>
+<div class="info-row"><span>Game Security Status</span><span style="color:#0284c7;font-weight:800">100% Protected</span></div>
+</div>
+
+<div class="std-card">
+<h4 style="font-size:14px;font-weight:800">🎁 Gift Codes (Tap Copy)</h4>
+<p style="font-size:11px;color:#64748b">Copy code to claim & record it in your claim history below.</p>
+<div id="gift-copy-list" style="display:flex;flex-direction:column;gap:8px;margin-top:4px"></div>
+</div>
+
+<div class="std-card">
+<h4 style="font-size:14px;font-weight:800">📜 Gift Card Claim History</h4>
+<div id="gift-claim-history">
+<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0">No gift codes claimed yet.</p>
+</div>
+</div>
+</div>
+
+<div class="page std-page" id="subpage-help">
+<div class="subpage-header">
+<button class="back-btn" data-back="page-settings">← Back</button>
+<h3 style="font-size:17px;font-weight:800">🎧 Help & Support</h3>
+</div>
+
+<div class="help-hero-card">
+<div class="help-hero-top">
+<div class="tg-circle-ic">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+</div>
+<div class="help-hero-text">
+<h4>Official Telegram Support</h4>
+<p>Kisi bhi plan activation, UTR verification, ya game assistance ke liye hamare official Telegram handle <strong id="help-handle-inline">@Dmplayofficial</strong> par direct sampark karein.</p>
+</div>
+</div>
+
+<div class="help-tg-bar">
+<div class="help-tg-left">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="#0284c7"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+<div class="help-tg-meta">
+<small>Telegram Handle</small>
+<strong id="help-handle-row">@Dmplayofficial</strong>
+</div>
+</div>
+<a id="help-telegram-link" href="https://t.me/Dmplayofficial" target="_blank" class="open-tg-btn">
+<span>↗</span><span>Open Telegram</span>
+</a>
+</div>
+</div>
+
+<div class="help-sec-title">Need Help With?</div>
+
+<div class="help-grid-2x2">
+<div class="help-cat-card" onclick="openSupportModal('Plan Activation')">
+<div class="help-cat-left"><div class="help-cat-ic">👤</div><span class="lbl">Plan Activation</span></div>
+<span class="arr">›</span>
+</div>
+<div class="help-cat-card" onclick="openSupportModal('UTR Verification')">
+<div class="help-cat-left"><div class="help-cat-ic">🛡️</div><span class="lbl">UTR Verification</span></div>
+<span class="arr">›</span>
+</div>
+<div class="help-cat-card" onclick="openSupportModal('Game Assistance')">
+<div class="help-cat-left"><div class="help-cat-ic">🎮</div><span class="lbl">Game Assistance</span></div>
+<span class="arr">›</span>
+</div>
+<div class="help-cat-card" onclick="openSupportModal('Other Queries')">
+<div class="help-cat-left"><div class="help-cat-ic">❓</div><span class="lbl">Other Queries</span></div>
+<span class="arr">›</span>
+</div>
+</div>
+
+<div class="still-help-card">
+<div class="still-left">
+<div class="still-ic">🎧</div>
+<div>
+<h5>Still Need Help?</h5>
+<p>Our support team is always here for you.</p>
+</div>
+</div>
+<button class="contact-us-pill" onclick="openSupportModal('General Support')">Contact Us</button>
+</div>
+
+<div class="std-card" style="margin-top:2px">
+<h4 style="font-size:14px;font-weight:800">📩 My Support Messages</h4>
+<div id="user-support-list"><p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0">No support messages sent yet.</p></div>
+</div>
+</div>
+
+<div class="page std-page" id="subpage-privacy">
+<div class="subpage-header"><button class="back-btn" data-back="page-settings">← Back</button><h3 style="font-size:17px">🛡️ Privacy & Security</h3></div>
+<div class="std-card">
+<div class="info-row"><span>Game Security Level</span><span style="color:#0284c7;font-weight:900">100% SECURED</span></div>
+<div class="info-row"><span>Registration Policy</span><span id="priv-reg-status" style="color:#0284c7;font-weight:800">ACTIVE</span></div>
+<div class="info-row"><span>Login Access</span><span id="priv-login-status" style="color:#0284c7;font-weight:800">Protected</span></div>
+</div>
+<div class="std-card">
+<h4 style="font-size:14px;font-weight:900">🛡️ DM PLAY 100% Game Security Bio</h4>
+<p style="font-size:12px;color:#475569;line-height:1.65">
+<strong>DM PLAY</strong> me aapke account, session, aur game interaction ke liye <strong>100% Security</strong> standards apply kiye gaye hain. Hamara system har mobile number ko ek unique identity ke saath register karta hai taaki duplicate registration abuse ya fake account creation ko roka ja sake, jabki verified user ke liye login unlimited aur smooth rehta hai.
+</p>
+</div>
+</div>
+
+<div class="page std-page" id="subpage-about">
+<div class="subpage-header"><button class="back-btn" data-back="page-settings">← Back</button><h3 style="font-size:17px">ℹ️ About App</h3></div>
+
+<div class="about-hero-banner">
+<h4 id="about-app-title">📱 DM PLAY AI Tool — Complete Guide</h4>
+<p id="about-version-text">Version 7.0.0 • Blue & White Edition • Har feature, button, payment step, aur security rule ki poori jaankari neeche di gayi hai.</p>
+</div>
+
+<div class="std-card" style="gap:10px">
+<div class="about-long-card">
+<h5>1. 👤 Account Bio</h5>
+<p>Welcome to DM PLAY! Create your personal account and enjoy a smooth digital experience. Manage your profile, update personal details, change your password, recover your account and access all features from one secure dashboard. Your account, your identity, your control!</p>
+</div>
+
+<div class="about-long-card">
+<h5>2. 🆔 Serial UID Bio</h5>
+<p>Every DM PLAY user receives a unique Serial UID after successful registration. Your UID is your permanent account identity and helps identify your profile, track transactions, manage plans and receive support. Each UID is unique and cannot be assigned to another user.</p>
+</div>
+
+<div class="about-long-card">
+<h5>3. 🔐 100% Security Bio</h5>
+<p>Your account security and privacy are our priorities. DM PLAY uses secure login, encrypted connections, password protection, verification systems and controlled admin access. We continuously improve our security measures to protect user accounts and personal information. No online platform can guarantee absolute security.</p>
+</div>
+
+<div class="about-long-card">
+<h5>4. 💎 Plans Bio</h5>
+<p>Explore exciting DM PLAY membership plans designed for different user needs. Choose from Basic, Silver, Gold and Premium plans. Each plan includes clearly displayed pricing, benefits, validity and renewal details. Compare your options and select the plan that suits you best.</p>
+</div>
+
+<div class="about-long-card">
+<h5>5. 📲 Exact QR Payment Bio</h5>
+<p>Make your plan payment using the official DM PLAY payment QR code. The exact payable amount will be displayed before payment. Scan the QR using a supported UPI application and complete your transaction. Always verify the recipient name and payment details before confirming.</p>
+</div>
+
+<div class="about-long-card">
+<h5>6. 🔢 12-Digit UTR Bio</h5>
+<p>Submit your 12-digit UTR transaction reference to request payment verification. Our payment verification system checks the submitted reference, transaction amount and payment status. Users can track Pending, Approved or Rejected requests. Duplicate references are not accepted. Automatic verification is available only when supported by the payment provider.</p>
+</div>
+
+<div class="about-long-card">
+<h5>7. 🎁 Gifts & Rewards Bio</h5>
+<p>Enjoy exciting gifts and rewards with DM PLAY! Discover welcome gifts, special festival rewards, referral bonuses and exclusive promotional offers. Check your reward eligibility, gift status and reward history directly from your account dashboard. Every reward follows the applicable terms and conditions.</p>
+</div>
+
+<div class="about-long-card">
+<h5>8. 🎧 Customer Support Bio</h5>
+<p>Need help? DM PLAY Support is here to assist you. Get help with account login, Serial UID, membership plans, QR payments, UTR verification, gifts and technical issues. Submit a support ticket, receive a unique Ticket ID and track your complaint until resolution.</p>
+</div>
+
+<div class="about-long-card">
+<h5>9. 📊 User Dashboard Bio</h5>
+<p>Your complete DM PLAY experience in one place! Access your personal profile, unique Serial UID, active membership, payment history, UTR verification status, gifts, rewards and support tickets. Enjoy simple navigation and easy account management through your personalized dashboard.</p>
+</div>
+
+<div class="about-long-card">
+<h5>10. 🛡️ Privacy Policy Bio</h5>
+<p>DM PLAY respects your privacy. We aim to collect only necessary information, protect personal data through appropriate security measures and restrict unauthorized access. Your information is handled according to our Privacy Policy. We provide account privacy controls and a transparent process for account deletion.</p>
+</div>
+
+<div class="about-long-card">
+<h5>11. 📜 Terms & Conditions Bio</h5>
+<p>By using DM PLAY, users agree to follow the platform's Terms & Conditions. Users must provide accurate information, maintain account security and avoid fraudulent transactions or misuse of services. Membership, payments, refunds, gifts and rewards are governed by the applicable platform policies.</p>
+</div>
+
+<div class="about-long-card">
+<h5>12. ⭐ About DM PLAY</h5>
+<p>DM PLAY is a modern digital platform focused on providing users with a smooth, simple and engaging experience. Our goal is to bring account management, unique user identification, membership plans, payment verification, gifts and customer support together in one convenient platform.</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- MOVABLE FLOATING INJECTOR WITH CORNER SOUND ON/OFF BUTTON -->
+<div id="overlay-wrapper">
+<div class="injector-card" id="overlay-box">
+<button class="inj-sound-corner-btn" id="inj-sound-toggle" title="Sound ON/OFF">🔊</button>
+<button class="inj-close-btn" id="closeOverlayBtn">✕</button>
+<div class="inj-head" id="inj-drag-handle" style="padding-left:20px">
+<div class="inj-emblem">⚡</div>
+<div class="inj-title-area">
+<div class="inj-title-text">DM PLAY <span>INJECTOR</span></div>
+<div class="inj-sub-pill" id="overlay-status-tag">Drag to Move • Locked</div>
+</div>
+</div>
+<div class="info-unified">
+<div class="info-col"><div class="info-txt"><small>Round ID</small><b class="round-val">#00000</b></div></div>
+<div class="info-col"><div class="info-txt"><small>Time Left</small><b class="blue-num timer-val">00:00</b></div></div>
+<div class="info-col"><div class="info-txt"><small>Mode</small><b class="blue-num mode-val">1M</b></div></div>
+</div>
+<div class="pred-wrap">
+<div class="pred-btn" id="pred-big-box"><span class="tri">▲</span><span>BIG</span></div>
+<div class="pred-circle"><span id="n2">?</span></div>
+<div class="pred-btn" id="pred-small-box"><span class="tri">▼</span><span>SMALL</span></div>
+</div>
+
+<div class="sys-box" id="sysBox">
+<div class="sys-left"><span class="ic">💠</span>
+<div><b id="sysTitle">System Plan</b><small id="sysSub">Buy plan to unlock</small></div></div>
+<div class="status-chip-blue" id="notActivePill">Ready</div>
+</div>
+<button class="cta-btn" id="ctaBtn">💎 Upgrade Plan ›</button>
+<div class="footer-note">🛡️ 100% Blue Security</div>
+</div>
+</div>
+
+<nav class="bottom-nav">
+<button class="nav-btn" data-target="page-dmplay"><span class="nav-icon">🎮</span><span>DM Play</span></button>
+<button class="nav-btn active" data-target="page-settings"><span class="nav-icon">⚙️</span><span>Settings</span></button>
+<button class="nav-btn hidden" id="open-unified-admin-btn" style="display:none!important;pointer-events:none" aria-hidden="true" tabindex="-1"><span class="nav-icon">🛡️</span><span>Admin</span></button>
+</nav>
+</div>
+
+<!-- SAME BLUE & WHITE DESIGN ADMIN PANEL OVERLAY -->
+<div id="unified-admin-overlay">
+<header class="ua-header">
+  <div class="mob-brand">
+    <div class="mob-crown-box">🛡️</div>
+    <div class="mob-title-wrap">
+      <h1><span id="ua-brand-name">DM PLAY</span> <span>Admin Panel</span></h1>
+      <p>Same Blue & White Design • Live Sync</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:7px">
+    <button class="refresh-icon-btn" id="ua-refresh-btn" title="Refresh">🔄</button>
+    <button class="back-btn" id="ua-close-btn">← App</button>
+  </div>
+</header>
+
+<div class="ua-pills">
+  <button class="ua-pill active" data-ua="dashboard">🏠 Dashboard</button>
+  <button class="ua-pill" data-ua="payments">💳 Payments</button>
+  <button class="ua-pill" data-ua="users">👥 Users</button>
+  <button class="ua-pill" data-ua="plans">💎 Plans</button>
+  <button class="ua-pill" data-ua="gifts">🎁 Gifts</button>
+  <button class="ua-pill" data-ua="support">🎧 Support</button>
+  <button class="ua-pill" data-ua="settings">⚙️ Settings</button>
+  <button class="ua-pill" data-ua="logs">📜 Logs</button>
+</div>
+
+<div class="ua-body">
+  <div class="ua-pane active" id="ua-pane-dashboard">
+    <div class="ua-card">
+      <h3>📊 Live Overview</h3>
+      <div class="ua-kpi-grid">
+        <div class="ua-kpi"><small>Total Users</small><b id="ua-kpi-users">0</b></div>
+        <div class="ua-kpi"><small>Pending UTR</small><b id="ua-kpi-pending">0</b></div>
+        <div class="ua-kpi"><small>Approved</small><b id="ua-kpi-approved">0</b></div>
+        <div class="ua-kpi"><small>Active Plans</small><b id="ua-kpi-plans">0</b></div>
+      </div>
+    </div>
+    <div class="ua-card">
+      <h3>🕒 Recent Activity</h3>
+      <div id="ua-logs-preview"></div>
+    </div>
+  </div>
+
+  <div class="ua-pane" id="ua-pane-payments">
+    <div class="ua-card">
+      <h3>💳 Live 12-Digit UTR Payments</h3>
+      <div id="ua-payments-list"></div>
+    </div>
+  </div>
+
+  <div class="ua-pane" id="ua-pane-users">
+    <div class="ua-card">
+      <h3>👥 Users (Newest First)</h3>
+      <div class="auth-field"><input type="text" id="ua-user-search" placeholder="Search name, mobile or UID..."></div>
+      <div id="ua-users-list"></div>
+    </div>
+  </div>
+
+  <div class="ua-pane" id="ua-pane-plans">
+    <div class="ua-card">
+      <h3>💎 Subscription Plans</h3>
+      <div id="ua-plans-list"></div>
+    </div>
+    <div class="ua-card">
+      <h3>➕ Add Plan</h3>
+      <div class="auth-field"><label>Plan Name</label><input type="text" id="ua-pl-name" placeholder="e.g. 15 Days Plus"></div>
+      <div class="auth-row">
+        <div class="auth-field"><label>Price (₹)</label><input type="number" id="ua-pl-price" placeholder="199"></div>
+        <div class="auth-field"><label>Days</label><input type="number" id="ua-pl-days" placeholder="15"></div>
+      </div>
+      <div class="auth-field"><label>Badge</label><input type="text" id="ua-pl-badge" placeholder="POPULAR"></div>
+      <button class="auth-btn-gold" id="ua-add-pl-btn">💾 Add & Sync Plan</button>
+    </div>
+  </div>
+
+  <div class="ua-pane" id="ua-pane-gifts">
+    <div class="ua-card">
+      <h3>🎁 Gift Codes</h3>
+      <div id="ua-gifts-list"></div>
+    </div>
+    <div class="ua-card">
+      <h3>➕ Add Gift Code</h3>
+      <div class="auth-field"><label>Gift Code</label><input type="text" id="ua-gf-code" placeholder="e.g. DMPLAY99"></div>
+      <div class="auth-field"><label>Reward</label><input type="text" id="ua-gf-reward" placeholder="e.g. ₹99 Bonus Pass"></div>
+      <button class="auth-btn-gold" id="ua-add-gf-btn">🎁 Add Gift Code</button>
+    </div>
+  </div>
+
+  <div class="ua-pane" id="ua-pane-support">
+    <div class="ua-card">
+      <h3>🎧 Help & Support Inbox</h3>
+      <div id="ua-support-list"></div>
+    </div>
+  </div>
+
+  <div class="ua-pane" id="ua-pane-settings">
+    <div class="ua-card">
+      <h3>⚙️ Central App Settings</h3>
+      <div class="auth-field"><label>App Name</label><input type="text" id="ua-s-name"></div>
+      <div class="auth-field"><label>App Version</label><input type="text" id="ua-s-ver"></div>
+      <div class="auth-field"><label>UPI ID</label><input type="text" id="ua-s-upi"></div>
+      <div class="auth-field"><label>Telegram Handle</label><input type="text" id="ua-s-tg"></div>
+      <div class="auth-field"><label>Notification Count</label><input type="number" id="ua-s-notif"></div>
+      <div class="auth-field"><label>Maintenance Message</label><input type="text" id="ua-s-maint-msg"></div>
+      <div class="info-row"><span>Allow Registrations</span><input type="checkbox" id="ua-s-reg" style="width:18px;height:18px"></div>
+      <div class="info-row"><span>Allow Logins</span><input type="checkbox" id="ua-s-login" style="width:18px;height:18px"></div>
+      <div class="info-row"><span>Maintenance Mode</span><input type="checkbox" id="ua-s-maint" style="width:18px;height:18px"></div>
+      <button class="auth-btn-gold" id="ua-save-s-btn">💾 Save All Settings & Sync</button>
+    </div>
+  </div>
+
+  <div class="ua-pane" id="ua-pane-logs">
+    <div class="ua-card">
+      <h3>📜 Admin Activity Logs</h3>
+      <div id="ua-logs-list"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SUPPORT TICKET SUBMISSION MODAL -->
+<div id="support-modal">
+<div class="sup-modal-card">
+<div class="sup-modal-head">
+<h3 id="sup-modal-title">🎧 Send Support Message</h3>
+<button class="pm-close" id="close-sup-modal">✕</button>
+</div>
+<p style="font-size:12px;color:#64748b;margin-bottom:10px">Apni problem likhein — yeh seedhe Admin Panel ke Help & Support Inbox me jayegi.</p>
+<textarea id="sup-msg-input" class="sup-textarea" rows="4" placeholder="Describe your issue (e.g. UTR submitted, plan not active)..."></textarea>
+<button class="pm-btn-primary green" style="margin-top:12px" id="btn-send-ticket">📩 Send Message to Admin</button>
+</div>
+</div>
+
+<div id="plan-modal">
+<div class="plan-modal-card">
+<div class="pm-header"><h3>💎 DM PLAY Plans</h3><button class="pm-close" id="close-plan-modal">✕</button></div>
+<div class="pm-steps">
+<div class="pm-step-dot active" data-step="1"></div><div class="pm-step-line"></div>
+<div class="pm-step-dot" data-step="2"></div><div class="pm-step-line"></div>
+<div class="pm-step-dot" data-step="3"></div>
+</div>
+<div class="pm-step-content">
+<div class="pm-step-pane active" data-pane="1">
+<div class="pm-section-title">1 · Choose Your Plan</div>
+<div class="plan-options" id="dynamic-plan-options"></div>
+<div class="pm-summary">
+<div class="pm-summary-row"><span>Selected Plan</span><span id="summary-plan-name">1 Month Pro</span></div>
+<div class="pm-summary-row"><span>Duration</span><span id="summary-plan-days">30 Days</span></div>
+<div class="pm-summary-row total"><span>Total Payable</span><span id="summary-plan-price">₹299</span></div>
+</div>
+<button class="pm-btn-primary" id="btn-go-pay">Continue to Payment →</button>
+<div class="pm-info-note"><span>🔒</span> Exact plan QR generated automatically. Plan activates after verification.</div>
+</div>
+
+<div class="pm-step-pane" data-pane="2">
+<div class="pm-section-title">2 · Scan Exact Plan QR</div>
+<div class="qr-pay-box">
+<div class="qr-pay-title" id="qr-plan-label">1 Month Pro • 30 Days</div>
+<div class="qr-amt-chip" id="qr-amount-chip">Exact Amount: ₹299</div>
+<div class="qr-frame" id="qr-code-container"></div>
+<div class="qr-pay-sub">Scan QR with any UPI app to pay exact plan amount</div>
+</div>
+<a id="upi-deep-link" href="#" class="pm-btn-primary">💸 Pay ₹299 via UPI App</a>
+
+<div class="pm-section-title" style="margin-top:10px">3 · Enter 12-Digit UTR</div>
+<div class="utr-input-wrap">
+<label>
+<span>UTR Number (12 Digits)</span>
+<span class="utr-count" id="utr-digit-count">0 / 12</span>
+</label>
+<input type="text" id="utr-input" class="utr-input" placeholder="000000000000"
+maxlength="12" minlength="12" inputmode="numeric" pattern="[0-9]{12}">
+<div class="utr-error" id="utr-error">UTR must be exactly 12 digits (0–9).</div>
+</div>
+<button class="pm-btn-primary green" id="btn-activate-plan">
+<span id="verify-btn-text">✅ Submit for Verification</span>
+<span class="pm-loading" id="verify-loading"></span></button>
+<button class="pm-btn-secondary" id="btn-back-to-plans">← Back to Plans</button>
+<div class="pm-info-note"><span>ℹ️</span> Paste or type the 12-digit UTR number after completing payment.</div>
+</div>
+
+<div class="pm-step-pane" data-pane="3">
+<div class="pm-success-pane">
+<div class="pm-success-icon">⏳</div>
+<div class="pm-success-title">Verification Pending</div>
+<div class="pm-success-sub" id="success-message">Your payment request has been recorded for verification.</div>
+<div class="pm-success-details">
+<div class="row"><span>Plan</span><span id="success-plan-name">1 Month Pro</span></div>
+<div class="row"><span>Amount</span><span id="success-plan-price">₹299</span></div>
+<div class="row"><span>12-Digit UTR</span><span id="success-plan-utr">--</span></div>
+</div>
+<button class="pm-btn-primary" id="btn-done-plan">Done</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, collection, query, where, onSnapshot }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyC_BIeqJm4xg5jdQ9RBTiaKzZdrU5fn0R4",
+authDomain: "anand-3fcc8.firebaseapp.com",
+projectId: "anand-3fcc8",
+storageBucket: "anand-3fcc8.firebasestorage.app",
+messagingSenderId: "891938569240",
+appId: "1:891938569240:web:5d2be34a53e156341e176d",
+measurementId: "G-8CE6G96RMP"
+};
+const app = initializeApp(firebaseConfig);
+getAnalytics(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let planData = null;
+let planCheckInterval = null;
+let injectorOn = false;
+let freeTrialUsed = false;
+let freeTrialEndTime = null;
+let showFloatBox = true;
+let soundEnabled = true;
+let lastSpokenKey = '';
+let currentIntervalSec = 60;
+let currentApiType = 'WinGo_1M';
+let historyItems = [];
+let latestPrediction = null;
+let pendingPredictionsMap = {};
+let liveActiveUsersCount = 1482;
+let activeSupportCategory = 'General Support';
+
+const PLAN_DB = 'plans';
+const PAYMENT_DB = 'payments';
+const SUPPORT_DB = 'support_tickets';
+const CONFIG_COLLECTION = 'app_config';
+const REGISTERED_NUMBERS_KEY = 'dmplay_registered_mobiles_v1';
+const LOCAL_PAYMENTS_KEY = 'dmplay_local_payments_v1';
+const LOCAL_PLANS_KEY = 'dmplay_local_plans_v1';
+const LOCAL_CONFIG_KEY = 'dmplay_central_config_v1';
+const LOCAL_SUPPORT_KEY = 'dmplay_support_tickets_v1';
+const LOCAL_PRED_HIST_KEY = 'dmplay_pred_history_v1';
+const LOCAL_LOGS_KEY = 'dmplay_admin_logs_v1';
+
+let appConfig = {
+appName: 'DM PLAY',
+appVersion: '7.0.0',
+upiId: 'Anandkushwaha8467@ptyes',
+telegramHandle: '@Dmplayofficial',
+notifCount: 3,
+regEnabled: true,
+loginEnabled: true,
+maintMode: false,
+maintMsg: 'DM PLAY is currently undergoing scheduled maintenance. Please check back shortly.',
+plans: [
+{ id: 'starter', name: '7 Days Starter', price: 99, days: 7, badge: '', enabled: true },
+{ id: 'pro', name: '1 Month Pro', price: 299, days: 30, badge: 'POPULAR', enabled: true },
+{ id: 'vip', name: '3 Months VIP', price: 699, days: 90, badge: '', enabled: true },
+{ id: 'ultra', name: '1 Year Ultra', price: 1499, days: 365, badge: 'BEST VALUE', enabled: true }
+],
+gifts: [
+{ code: 'DMPLAY50', reward: '₹50 Bonus Signal Pass', enabled: true },
+{ code: 'WINGO100', reward: '100 VIP Accuracy Points', enabled: true },
+{ code: 'PROAIM77', reward: 'Priority Timer Boost', enabled: true }
+]
+};
+
+let selectedPlan = { name: '1 Month Pro', price: 299, days: 30 };
+
+const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('dmplay_sync_v1') : null;
+if (syncChannel) {
+syncChannel.onmessage = (ev) => {
+const d = ev.data || {};
+if (d.type === 'config_updated' && d.config) {
+appConfig = { ...appConfig, ...d.config };
+localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appConfig));
+applyCentralConfigToUI();
+}
+if (d.type === 'plan_updated' && currentUser && d.mobile === currentUser.mobile) {
+loadUserPlan();
+}
+if (d.type === 'user_updated' && currentUser && d.mobile === currentUser.mobile) {
+if (d.user && d.user.status === 'suspended') {
+showToast('Account suspended by Admin', true);
+document.getElementById('btn-logout').click();
+} else if (d.user && d.user.name) {
+currentUser.name = d.user.name;
+localStorage.setItem('dmplay_user', JSON.stringify(currentUser));
+document.getElementById('card-user-name').textContent = d.user.name;
+}
+}
+if (d.type === 'ticket_updated') {
+renderUserSupportTickets();
+renderUnifiedAdmin();
+}
+if (d.type === 'payment_submitted' || d.type === 'ticket_submitted' || d.type === 'user_registered') {
+renderUnifiedAdmin();
+}
+};
+}
+
+function showToast(msg, isError = false) {
+const t = document.getElementById('toast');
+t.textContent = msg;
+t.className = isError ? 'err' : '';
+t.classList.add('show');
+clearTimeout(t._tm);
+t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* UNIFIED ADMIN PANEL (SAME BLUE & WHITE DESIGN) */
+const uaOverlay = document.getElementById('unified-admin-overlay');
+document.getElementById('open-unified-admin-btn').addEventListener('click', () => {
+uaOverlay.classList.add('show');
+renderUnifiedAdmin();
+});
+document.getElementById('ua-close-btn').addEventListener('click', () => {
+uaOverlay.classList.remove('show');
+});
+document.getElementById('ua-refresh-btn').addEventListener('click', () => {
+renderUnifiedAdmin();
+showToast('Admin synced ✅');
+});
+
+document.querySelectorAll('.ua-pill').forEach(p => {
+p.addEventListener('click', () => {
+document.querySelectorAll('.ua-pill').forEach(x => x.classList.remove('active'));
+document.querySelectorAll('.ua-pane').forEach(x => x.classList.remove('active'));
+p.classList.add('active');
+document.getElementById('ua-pane-' + p.dataset.ua).classList.add('active');
+});
+});
+
+function addUaLog(action) {
+try {
+const logs = JSON.parse(localStorage.getItem(LOCAL_LOGS_KEY) || '[]');
+logs.unshift({ action, at: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
+localStorage.setItem(LOCAL_LOGS_KEY, JSON.stringify(logs.slice(0, 60)));
+} catch {}
+}
+
+function getAllUsersSorted() {
+const map = new Map();
+for (let i = 0; i < localStorage.length; i++) {
+const k = localStorage.key(i);
+if (k && k.startsWith('dmplay_account_')) {
+try { const u = JSON.parse(localStorage.getItem(k)); if (u && u.mobile) map.set(u.mobile, u); } catch {}
+}
+}
+return Array.from(map.values()).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+}
+
+function renderUnifiedAdmin() {
+document.getElementById('ua-brand-name').textContent = appConfig.appName;
+const pays = getLocalPayments();
+const users = getAllUsersSorted();
+const tickets = getLocalTickets();
+const logs = JSON.parse(localStorage.getItem(LOCAL_LOGS_KEY) || '[]');
+
+document.getElementById('ua-kpi-users').textContent = users.length;
+document.getElementById('ua-kpi-pending').textContent = pays.filter(x => x.status === 'pending').length;
+document.getElementById('ua-kpi-approved').textContent = pays.filter(x => x.status === 'approved').length;
+document.getElementById('ua-kpi-plans').textContent = (appConfig.plans || []).filter(p => p.enabled !== false).length;
+
+// Payments
+const pList = document.getElementById('ua-payments-list');
+pList.innerHTML = pays.length ? pays.map(p => `<div class="ua-item">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b>${p.userName || 'User'} (+91 ${p.userMobile})</b><div style="font-size:11px;color:#64748b">UTR: <strong>${p.utr}</strong> • ${p.planName}</div></div>
+<span class="pay-st-pill pay-st-${p.status || 'pending'}">${p.status || 'pending'}</span>
+</div>
+${p.status === 'pending' ? `<div style="display:flex;gap:8px">
+<button class="gift-copy-btn claimed" style="flex:1" data-ua-app="${p.id}" data-mob="${p.userMobile}">✅ Approve</button>
+<button class="gift-copy-btn" style="flex:1;background:#dc2626" data-ua-rej="${p.id}" data-mob="${p.userMobile}">❌ Reject</button>
+</div>` : ''}
+</div>`).join('') : '<p style="font-size:12px;color:#64748b">No payments yet.</p>';
+
+pList.querySelectorAll('[data-ua-app]').forEach(b => {
+b.onclick = async () => {
+const id = b.dataset.uaApp, mob = b.dataset.mob;
+const pd = pays.find(x => x.id === id);
+if (!pd) return;
+const expIso = new Date(Date.now() + (pd.planDays || 30) * 86400000).toISOString();
+setLocalUserPlan(mob, { active: true, planName: pd.planName, planPrice: pd.planPrice, planDays: pd.planDays, planExpiry: expIso, utr: pd.utr, pendingStatus: 'approved' });
+saveLocalPayments(pays.map(x => x.id === id ? { ...x, status: 'approved', planExpiry: expIso } : x));
+if (syncChannel) syncChannel.postMessage({ type: 'plan_updated', mobile: mob });
+try { await setDoc(doc(db, PLAN_DB, mob), { active: true, planName: pd.planName, planPrice: pd.planPrice, planDays: pd.planDays, planExpiry: expIso, utr: pd.utr, pendingStatus: 'approved' }, { merge: true }); await updateDoc(doc(db, PAYMENT_DB, id), { status: 'approved', planExpiry: expIso }); } catch {}
+addUaLog(`Approved UTR ${pd.utr} for +91 ${mob}`);
+showToast('Approved ✅');
+renderUnifiedAdmin();
+};
+});
+
+pList.querySelectorAll('[data-ua-rej]').forEach(b => {
+b.onclick = async () => {
+const id = b.dataset.uaRej, mob = b.dataset.mob;
+saveLocalPayments(pays.map(x => x.id === id ? { ...x, status: 'rejected' } : x));
+setLocalUserPlan(mob, { active: false, pendingStatus: 'rejected' });
+if (syncChannel) syncChannel.postMessage({ type: 'plan_updated', mobile: mob });
+try { await updateDoc(doc(db, PAYMENT_DB, id), { status: 'rejected' }); } catch {}
+addUaLog(`Rejected payment ${id}`);
+showToast('Rejected', true);
+renderUnifiedAdmin();
+};
+});
+
+// Users (Newest first)
+const renderUaUsers = (q = '') => {
+const ql = q.trim().toLowerCase();
+const filt = users.filter(u => !ql || (u.name || '').toLowerCase().includes(ql) || (u.mobile || '').includes(ql) || (u.uid || '').toLowerCase().includes(ql));
+const uEl = document.getElementById('ua-users-list');
+uEl.innerHTML = filt.length ? filt.map(u => `<div class="ua-item">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b>${u.name} (UID: ${u.uid})</b><div style="font-size:11px;color:#64748b">+91 ${u.mobile} • Pass: <strong>${u.password || ''}</strong></div></div>
+<span class="pay-st-pill ${u.status === 'suspended' ? 'pay-st-rejected' : 'pay-st-approved'}">${u.status || 'active'}</span>
+</div>
+<div style="display:flex;gap:8px">
+<button class="gift-copy-btn" style="flex:1" data-ua-susp="${u.mobile}" data-st="${u.status || 'active'}">${u.status === 'suspended' ? '♻️ Restore' : '⛔ Suspend'}</button>
+</div>
+</div>`).join('') : '<p style="font-size:12px;color:#64748b">No users found.</p>';
+
+uEl.querySelectorAll('[data-ua-susp]').forEach(b => {
+b.onclick = async () => {
+const mob = b.dataset.uaSusp, next = b.dataset.st === 'suspended' ? 'active' : 'suspended';
+const cur = users.find(x => x.mobile === mob) || { mobile: mob };
+const upd = { ...cur, status: next };
+localStorage.setItem('dmplay_account_' + mob, JSON.stringify(upd));
+if (syncChannel) syncChannel.postMessage({ type: 'user_updated', mobile: mob, user: upd });
+try { await setDoc(doc(db, 'users', mob), { status: next }, { merge: true }); } catch {}
+addUaLog(`User +91 ${mob} -> ${next}`);
+showToast(`User ${next}`);
+renderUnifiedAdmin();
+};
+});
+};
+renderUaUsers(document.getElementById('ua-user-search').value);
+document.getElementById('ua-user-search').oninput = (e) => renderUaUsers(e.target.value);
+
+// Plans
+const plEl = document.getElementById('ua-plans-list');
+plEl.innerHTML = (appConfig.plans || []).map((p, i) => `<div class="ua-item">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b>${p.name} • ₹${p.price}</b><div style="font-size:11px;color:#64748b">${p.days} Days • ${p.enabled !== false ? 'Enabled' : 'Disabled'}</div></div>
+<button class="gift-copy-btn" data-ua-tpl="${i}">${p.enabled !== false ? 'Disable' : 'Enable'}</button>
+</div>
+</div>`).join('');
+plEl.querySelectorAll('[data-ua-tpl]').forEach(b => {
+b.onclick = async () => {
+const i = parseInt(b.dataset.uaTpl, 10);
+appConfig.plans[i].enabled = appConfig.plans[i].enabled === false;
+localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appConfig));
+applyCentralConfigToUI();
+if (syncChannel) syncChannel.postMessage({ type: 'config_updated', config: appConfig });
+try { await setDoc(doc(db, CONFIG_COLLECTION, 'main'), appConfig, { merge: true }); } catch {}
+addUaLog(`Toggled plan ${appConfig.plans[i].name}`);
+renderUnifiedAdmin();
+};
+});
+
+// Gifts
+const gfEl = document.getElementById('ua-gifts-list');
+gfEl.innerHTML = (appConfig.gifts || []).map((g, i) => `<div class="ua-item">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b>🎟️ ${g.code}</b><div style="font-size:11px;color:#64748b">${g.reward} • ${g.enabled !== false ? 'Active' : 'Disabled'}</div></div>
+<button class="gift-copy-btn" data-ua-tgf="${i}">${g.enabled !== false ? 'Disable' : 'Enable'}</button>
+</div>
+</div>`).join('');
+gfEl.querySelectorAll('[data-ua-tgf]').forEach(b => {
+b.onclick = async () => {
+const i = parseInt(b.dataset.uaTgf, 10);
+appConfig.gifts[i].enabled = appConfig.gifts[i].enabled === false;
+localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appConfig));
+applyCentralConfigToUI();
+if (syncChannel) syncChannel.postMessage({ type: 'config_updated', config: appConfig });
+try { await setDoc(doc(db, CONFIG_COLLECTION, 'main'), appConfig, { merge: true }); } catch {}
+addUaLog(`Toggled gift ${appConfig.gifts[i].code}`);
+renderUnifiedAdmin();
+};
+});
+
+// Support
+const spEl = document.getElementById('ua-support-list');
+spEl.innerHTML = tickets.length ? tickets.map(t => `<div class="ua-item">
+<div><b>${t.userName} (+91 ${t.userMobile})</b><div style="font-size:12px;margin-top:3px">${t.message}</div></div>
+${t.reply ? `<div class="ut-reply">Reply: ${t.reply}</div>` : ''}
+<div style="display:flex;gap:6px">
+<input type="text" class="utr-input" style="padding:7px 10px;font-size:12px;letter-spacing:0;flex:1" placeholder="Write reply..." id="ua-rep-in-${t.id}">
+<button class="gift-copy-btn claimed" data-ua-rep="${t.id}">Reply</button>
+</div>
+</div>`).join('') : '<p style="font-size:12px;color:#64748b">No support messages yet.</p>';
+
+spEl.querySelectorAll('[data-ua-rep]').forEach(b => {
+b.onclick = async () => {
+const id = b.dataset.uaRep, rep = document.getElementById('ua-rep-in-' + id)?.value.trim();
+if (!rep) return;
+const upd = tickets.map(x => x.id === id ? { ...x, reply: rep, status: 'resolved' } : x);
+saveLocalTickets(upd);
+if (syncChannel) syncChannel.postMessage({ type: 'ticket_updated' });
+try { await updateDoc(doc(db, SUPPORT_DB, id), { reply: rep, status: 'resolved' }); } catch {}
+addUaLog(`Replied to support ${id}`);
+showToast('Reply sent ✅');
+renderUnifiedAdmin();
+};
+});
+
+// Settings form fill
+document.getElementById('ua-s-name').value = appConfig.appName;
+document.getElementById('ua-s-ver').value = appConfig.appVersion;
+document.getElementById('ua-s-upi').value = appConfig.upiId;
+document.getElementById('ua-s-tg').value = appConfig.telegramHandle;
+document.getElementById('ua-s-notif').value = appConfig.notifCount;
+document.getElementById('ua-s-maint-msg').value = appConfig.maintMsg;
+document.getElementById('ua-s-reg').checked = appConfig.regEnabled;
+document.getElementById('ua-s-login').checked = appConfig.loginEnabled;
+document.getElementById('ua-s-maint').checked = appConfig.maintMode;
+
+// Logs
+const lHtml = logs.length ? logs.map(l => `<div class="ua-item"><b>${l.action}</b><small style="color:#64748b">${l.at}</small></div>`).join('') : '<p style="font-size:12px;color:#64748b">No logs yet.</p>';
+document.getElementById('ua-logs-preview').innerHTML = lHtml;
+document.getElementById('ua-logs-list').innerHTML = lHtml;
+}
+
+document.getElementById('ua-add-pl-btn').addEventListener('click', async () => {
+const name = document.getElementById('ua-pl-name').value.trim();
+const price = parseInt(document.getElementById('ua-pl-price').value, 10);
+const days = parseInt(document.getElementById('ua-pl-days').value, 10);
+const badge = document.getElementById('ua-pl-badge').value.trim();
+if (!name || !price || !days) { showToast('Fill name, price & days', true); return; }
+appConfig.plans.push({ id: 'pl_' + Date.now(), name, price, days, badge, enabled: true });
+localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appConfig));
+applyCentralConfigToUI();
+if (syncChannel) syncChannel.postMessage({ type: 'config_updated', config: appConfig });
+try { await setDoc(doc(db, CONFIG_COLLECTION, 'main'), appConfig, { merge: true }); } catch {}
+addUaLog(`Added plan ${name} (₹${price})`);
+showToast('Plan added ✅');
+renderUnifiedAdmin();
+});
+
+document.getElementById('ua-add-gf-btn').addEventListener('click', async () => {
+const code = document.getElementById('ua-gf-code').value.trim().toUpperCase();
+const reward = document.getElementById('ua-gf-reward').value.trim();
+if (!code || !reward) { showToast('Fill code & reward', true); return; }
+appConfig.gifts.push({ code, reward, enabled: true });
+localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appConfig));
+applyCentralConfigToUI();
+if (syncChannel) syncChannel.postMessage({ type: 'config_updated', config: appConfig });
+try { await setDoc(doc(db, CONFIG_COLLECTION, 'main'), appConfig, { merge: true }); } catch {}
+addUaLog(`Added gift ${code}`);
+showToast('Gift added ✅');
+renderUnifiedAdmin();
+});
+
+document.getElementById('ua-save-s-btn').addEventListener('click', async () => {
+appConfig.appName = document.getElementById('ua-s-name').value.trim() || 'DM PLAY';
+appConfig.appVersion = document.getElementById('ua-s-ver').value.trim() || '7.0.0';
+appConfig.upiId = document.getElementById('ua-s-upi').value.trim();
+appConfig.telegramHandle = document.getElementById('ua-s-tg').value.trim();
+appConfig.notifCount = parseInt(document.getElementById('ua-s-notif').value, 10) || 0;
+appConfig.maintMsg = document.getElementById('ua-s-maint-msg').value.trim();
+appConfig.regEnabled = document.getElementById('ua-s-reg').checked;
+appConfig.loginEnabled = document.getElementById('ua-s-login').checked;
+appConfig.maintMode = document.getElementById('ua-s-maint').checked;
+localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appConfig));
+applyCentralConfigToUI();
+if (syncChannel) syncChannel.postMessage({ type: 'config_updated', config: appConfig });
+try { await setDoc(doc(db, CONFIG_COLLECTION, 'main'), appConfig, { merge: true }); } catch {}
+addUaLog('Updated Central App Settings');
+showToast('Settings saved & synced ✅');
+renderUnifiedAdmin();
+});
+
+/* SOUND ALERT FOR PREDICTION (0-9 + BIG/SMALL) + TONE FALLBACK */
+const soundBtn = document.getElementById('inj-sound-toggle');
+soundBtn.addEventListener('click', (e) => {
+e.stopPropagation();
+soundEnabled = !soundEnabled;
+soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+soundBtn.classList.toggle('muted', !soundEnabled);
+showToast(soundEnabled ? 'Injector Sound: ON 🔊' : 'Injector Sound: OFF 🔇');
+if (soundEnabled && latestPrediction && hasAccessToEngine() && injectorOn) {
+speakPrediction(latestPrediction, true);
+}
+});
+
+function playBeepTone(freq = 660, duration = 0.14) {
+try {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (!AudioCtx) return;
+const ctx = new AudioCtx();
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(freq, ctx.currentTime);
+gain.gain.setValueAtTime(0.12, ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime + duration);
+} catch {}
+}
+
+function getPredHistoryKey() {
+return LOCAL_PRED_HIST_KEY + '_' + (currentUser ? currentUser.mobile : 'guest');
+}
+function loadSavedPredHistory() {
+try { return JSON.parse(localStorage.getItem(getPredHistoryKey()) || '[]'); } catch { return []; }
+}
+function savePredHistory(arr) {
+localStorage.setItem(getPredHistoryKey(), JSON.stringify(arr.slice(0, 50)));
+}
+function speakResultAlert(text) {
+if (!soundEnabled) return;
+playBeepTone(880, 0.18);
+try {
+if ('speechSynthesis' in window) {
+window.speechSynthesis.cancel();
+const u = new SpeechSynthesisUtterance(text);
+u.lang = 'en-IN';
+u.rate = 1.02;
+window.speechSynthesis.speak(u);
+}
+} catch {}
+}
+
+function speakPrediction(pred, force = false) {
+if (!soundEnabled || !pred) return;
+const key = `${pred.issue}_${pred.number}_${pred.size}`;
+if (!force && key === lastSpokenKey) return;
+lastSpokenKey = key;
+
+const phrase = `Number ${pred.number}, ${pred.size}`;
+playBeepTone(pred.size === 'BIG' ? 780 : 540, 0.14);
+
+try {
+if ('speechSynthesis' in window) {
+window.speechSynthesis.cancel();
+const utter = new SpeechSynthesisUtterance(phrase);
+utter.lang = 'en-IN';
+utter.rate = 1.02;
+utter.pitch = 1.05;
+window.speechSynthesis.speak(utter);
+}
+} catch {}
+}
+
+/* SMOOTH MOVABLE FLOATING INJECTOR */
+(function initMovableInjector() {
+const handle = document.getElementById('inj-drag-handle');
+const wrapper = document.getElementById('overlay-wrapper');
+let isDragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+function onStart(clientX, clientY) {
+isDragging = true;
+const rect = wrapper.getBoundingClientRect();
+startX = clientX;
+startY = clientY;
+origLeft = rect.left;
+origTop = rect.top;
+wrapper.style.left = origLeft + 'px';
+wrapper.style.top = origTop + 'px';
+wrapper.style.right = 'auto';
+}
+
+function onMove(clientX, clientY) {
+if (!isDragging) return;
+const dx = clientX - startX;
+const dy = clientY - startY;
+const maxX = window.innerWidth - wrapper.offsetWidth - 8;
+const maxY = window.innerHeight - wrapper.offsetHeight - 72;
+const nextX = Math.max(8, Math.min(maxX, origLeft + dx));
+const nextY = Math.max(44, Math.min(maxY, origTop + dy));
+wrapper.style.left = nextX + 'px';
+wrapper.style.top = nextY + 'px';
+}
+
+function onEnd() {
+isDragging = false;
+}
+
+handle.addEventListener('touchstart', (e) => {
+if (e.touches.length) onStart(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+window.addEventListener('touchmove', (e) => {
+if (isDragging && e.touches.length) onMove(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+window.addEventListener('touchend', onEnd);
+
+handle.addEventListener('mousedown', (e) => {
+e.preventDefault();
+onStart(e.clientX, e.clientY);
+});
+window.addEventListener('mousemove', (e) => {
+if (isDragging) onMove(e.clientX, e.clientY);
+});
+window.addEventListener('mouseup', onEnd);
+})();
+
+function applyCentralConfigToUI() {
+document.title = `🔥 ${appConfig.appName} AI Tool • 100% Security`;
+document.getElementById('auth-brand-tag').textContent = `⚡ ${appConfig.appName} OFFICIAL`;
+document.getElementById('settings-app-title').textContent = `${appConfig.appName} Settings`;
+document.getElementById('inj-app-version').textContent = `Version ${appConfig.appVersion}`;
+document.getElementById('about-version-text').textContent = `Version ${appConfig.appVersion} • Blue & White Edition • Har feature, button, payment step, aur security rule ki poori jaankari neeche di gayi hai.`;
+document.getElementById('topbar-notif-badge').textContent = appConfig.notifCount;
+document.getElementById('grid-support-text').textContent = appConfig.telegramHandle;
+document.getElementById('help-handle-inline').textContent = appConfig.telegramHandle;
+document.getElementById('help-handle-row').textContent = appConfig.telegramHandle;
+const tgClean = appConfig.telegramHandle.replace('@', '');
+document.getElementById('help-telegram-link').href = `https://t.me/${tgClean}`;
+document.getElementById('priv-reg-status').textContent = appConfig.regEnabled ? 'ACTIVE' : 'DISABLED';
+document.getElementById('priv-reg-status').style.color = appConfig.regEnabled ? '#0284c7' : '#dc2626';
+document.getElementById('priv-login-status').textContent = appConfig.loginEnabled ? 'Protected' : 'DISABLED';
+document.getElementById('priv-login-status').style.color = appConfig.loginEnabled ? '#0284c7' : '#dc2626';
+
+const maintBanner = document.getElementById('maintenance-banner');
+if (appConfig.maintMode) {
+document.getElementById('maint-message-text').textContent = appConfig.maintMsg;
+maintBanner.classList.add('show');
+} else {
+maintBanner.classList.remove('show');
+}
+
+renderDynamicPlans();
+renderGiftSection();
+syncPaymentStepUI();
+}
+
+function loadCentralConfig() {
+try {
+const local = localStorage.getItem(LOCAL_CONFIG_KEY);
+if (local) appConfig = { ...appConfig, ...JSON.parse(local) };
+} catch {}
+applyCentralConfigToUI();
+
+try {
+onSnapshot(doc(db, CONFIG_COLLECTION, 'main'), (snap) => {
+if (snap.exists()) {
+appConfig = { ...appConfig, ...snap.data() };
+localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(appConfig));
+applyCentralConfigToUI();
+}
+});
+} catch {}
+}
+
+function getLocalTickets() {
+try { return JSON.parse(localStorage.getItem(LOCAL_SUPPORT_KEY) || '[]'); } catch { return []; }
+}
+function saveLocalTickets(arr) {
+localStorage.setItem(LOCAL_SUPPORT_KEY, JSON.stringify(arr));
+}
+
+function openSupportModal(category) {
+activeSupportCategory = category || 'General Support';
+document.getElementById('sup-modal-title').textContent = `🎧 ${activeSupportCategory}`;
+document.getElementById('sup-msg-input').value = '';
+document.getElementById('support-modal').classList.add('show');
+}
+window.openSupportModal = openSupportModal;
+
+document.getElementById('close-sup-modal').addEventListener('click', () => {
+document.getElementById('support-modal').classList.remove('show');
+});
+
+document.getElementById('btn-send-ticket').addEventListener('click', async () => {
+const msg = document.getElementById('sup-msg-input').value.trim();
+if (!msg) { showToast('Please write your message', true); return; }
+const ticket = {
+id: 'sup_' + Date.now(),
+userName: currentUser ? currentUser.name : 'Guest User',
+userMobile: currentUser ? currentUser.mobile : '0000000000',
+category: activeSupportCategory,
+message: `[${activeSupportCategory}] ${msg}`,
+status: 'open',
+reply: '',
+createdAt: new Date().toLocaleString('en-IN')
+};
+const arr = getLocalTickets();
+arr.unshift(ticket);
+saveLocalTickets(arr);
+if (syncChannel) syncChannel.postMessage({ type: 'ticket_submitted', ticket });
+try { await setDoc(doc(db, SUPPORT_DB, ticket.id), ticket); } catch {}
+document.getElementById('support-modal').classList.remove('show');
+showToast('Support message sent to Admin ✅');
+renderUserSupportTickets();
+});
+
+function renderUserSupportTickets() {
+const el = document.getElementById('user-support-list');
+if (!el) return;
+const all = getLocalTickets();
+const mine = currentUser ? all.filter(t => t.userMobile === currentUser.mobile) : all;
+if (!mine.length) {
+el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0">No support messages sent yet.</p>';
+return;
+}
+el.innerHTML = mine.map(t => {
+const res = t.status === 'resolved';
+return `<div class="user-ticket-item">
+<div class="user-ticket-top">
+<span style="color:#64748b;font-weight:700">${t.createdAt || ''}</span>
+<span class="ut-badge ${res ? 'ut-res' : 'ut-open'}">${res ? 'RESOLVED' : 'OPEN'}</span>
+</div>
+<div style="font-size:12.5px;color:#0f172a;font-weight:600">${t.message}</div>
+${t.reply ? `<div class="ut-reply"><strong>Admin Reply:</strong> ${t.reply}</div>` : ''}
+</div>`;
+}).join('');
+}
+
+function renderDynamicPlans() {
+const container = document.getElementById('dynamic-plan-options');
+if (!container) return;
+const enabledPlans = (appConfig.plans || []).filter(p => p.enabled !== false);
+if (!enabledPlans.length) {
+container.innerHTML = '<p style="grid-column:1/-1;text-align:center;font-size:12px;color:#64748b">No plans available.</p>';
+return;
+}
+if (!enabledPlans.some(p => p.name === selectedPlan.name)) {
+selectedPlan = { name: enabledPlans[0].name, price: enabledPlans[0].price, days: enabledPlans[0].days };
+}
+container.innerHTML = enabledPlans.map(p => {
+const isSel = p.name === selectedPlan.name;
+return `<div class="plan-opt ${isSel ? 'selected' : ''}" data-name="${p.name}" data-price="${p.price}" data-days="${p.days}">
+${p.badge ? `<div class="p-badge">${p.badge}</div>` : ''}
+<div class="p-name">${p.name}</div>
+<div class="p-price">₹${p.price}</div>
+<div class="p-dur">${p.days} Days Validity</div>
+</div>`;
+}).join('');
+
+container.querySelectorAll('.plan-opt').forEach(opt => {
+opt.addEventListener('click', () => {
+container.querySelectorAll('.plan-opt').forEach(o => o.classList.remove('selected'));
+opt.classList.add('selected');
+selectedPlan = {
+name: opt.dataset.name,
+price: parseInt(opt.dataset.price, 10),
+days: parseInt(opt.dataset.days, 10)
+};
+syncPaymentStepUI();
+});
+});
+}
+
+function updateLiveUsersDisplay() {
+const el = document.getElementById('live-users-count');
+if (el) el.textContent = liveActiveUsersCount.toLocaleString('en-IN');
+}
+setInterval(() => {
+const delta = Math.floor(Math.random() * 17) - 8;
+liveActiveUsersCount = Math.max(1120, Math.min(2980, liveActiveUsersCount + delta));
+updateLiveUsersDisplay();
+}, 2400);
+
+function getLocalPayments() {
+try { return JSON.parse(localStorage.getItem(LOCAL_PAYMENTS_KEY) || '[]'); } catch { return []; }
+}
+function saveLocalPayments(arr) {
+localStorage.setItem(LOCAL_PAYMENTS_KEY, JSON.stringify(arr));
+}
+function getLocalPlansMap() {
+try { return JSON.parse(localStorage.getItem(LOCAL_PLANS_KEY) || '{}'); } catch { return {}; }
+}
+function getLocalRegisteredMobiles() {
+try { return JSON.parse(localStorage.getItem(REGISTERED_NUMBERS_KEY) || '[]'); } catch { return []; }
+}
+function markLocalRegisteredMobile(mobile) {
+const arr = getLocalRegisteredMobiles();
+if (!arr.includes(mobile)) {
+arr.push(mobile);
+localStorage.setItem(REGISTERED_NUMBERS_KEY, JSON.stringify(arr));
+}
+}
+function setLocalUserPlan(mobile, data) {
+const map = getLocalPlansMap();
+map[mobile] = { ...(map[mobile] || {}), ...data };
+localStorage.setItem(LOCAL_PLANS_KEY, JSON.stringify(map));
+}
+
+function renderPayPlanHistory() {
+const el = document.getElementById('pay-plan-history-list');
+if (!el) return;
+const all = getLocalPayments();
+const mine = currentUser ? all.filter(p => p.userMobile === currentUser.mobile) : all;
+if (!mine.length) {
+el.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:10px 0">No plan purchase records yet.</p>';
+return;
+}
+
+el.innerHTML = mine.map(p => {
+const st = (p.status || 'pending').toLowerCase();
+const badgeCls = st === 'approved' ? 'pay-st-approved' : (st === 'rejected' ? 'pay-st-rejected' : 'pay-st-pending');
+const subDate = p.submittedAt ? new Date(p.submittedAt).toLocaleString('en-IN') : '--';
+const expDate = p.planExpiry
+? new Date(p.planExpiry).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+: (st === 'approved' ? formatDate(Date.now() + (p.planDays || 30) * 86400000) : 'After Approval');
+
+return `<div class="pay-hist-card">
+<div class="pay-hist-top">
+<b>💎 ${p.planName} • ₹${p.planPrice}</b>
+<span class="pay-st-pill ${badgeCls}">${st}</span>
+</div>
+<div class="pay-hist-grid">
+<span>🕒 Time & Date: <strong>${subDate}</strong></span>
+<span>⏳ Expiry Date: <strong>${expDate}</strong></span>
+<span>📅 Validity: <strong>${p.planDays || 30} Days</strong></span>
+<span>🔢 UTR: <strong>${p.utr || '--'}</strong></span>
+</div>
+</div>`;
+}).join('');
+}
+
+function switchTab(tab) {
+document.getElementById('formRegister').classList.toggle('active', tab === 'register');
+document.getElementById('formLogin').classList.toggle('active', tab === 'login');
+const H = {
+register: { badge: 'Create account', h1: `${appConfig.appName}<br>Account Access.`, sub: 'One registration per mobile number • Unlimited logins • 100% protected session.' },
+login: { badge: 'Welcome back', h1: `${appConfig.appName}<br>Sign In.`, sub: 'Sign-ins for registered users • 100% Security active.' }
+};
+document.getElementById('badgeText').textContent = H[tab].badge;
+document.getElementById('authHeading').innerHTML = H[tab].h1;
+document.getElementById('authSubheading').textContent = H[tab].sub;
+document.getElementById('regError').style.display = 'none';
+document.getElementById('loginError').style.display = 'none';
+}
+window.switchTab = switchTab;
+
+function togglePass(id) {
+const i = document.getElementById(id);
+i.type = i.type === 'password' ? 'text' : 'password';
+}
+window.togglePass = togglePass;
+
+function updateStrength(v) {
+let s = 0;
+if (v.length >= 8) s++;
+if (/[A-Z]/.test(v)) s++;
+if (/[0-9]/.test(v)) s++;
+if (/[^A-Za-z0-9]/.test(v)) s++;
+for (let i = 1; i <= 4; i++)
+document.getElementById('s' + i).classList.toggle('active', i <= s);
+}
+window.updateStrength = updateStrength;
+
+async function getNextSerialUID() {
+const LOCAL_UID_KEY = 'dmplay_last_uid_v1';
+let nextUid = 678900;
+try {
+const counterRef = doc(db, CONFIG_COLLECTION, 'uid_counter');
+const snap = await getDoc(counterRef);
+if (snap.exists() && typeof snap.data().lastUid === 'number') {
+nextUid = snap.data().lastUid + 1;
+} else {
+const localLast = parseInt(localStorage.getItem(LOCAL_UID_KEY) || '678899', 10);
+nextUid = Math.max(678900, localLast + 1);
+}
+await setDoc(counterRef, { lastUid: nextUid }, { merge: true });
+} catch {
+const localLast = parseInt(localStorage.getItem(LOCAL_UID_KEY) || '678899', 10);
+nextUid = Math.max(678900, localLast + 1);
+}
+localStorage.setItem(LOCAL_UID_KEY, String(nextUid));
+return String(nextUid);
+}
+
+function showSpinner(txt, spin, btn) {
+document.getElementById(txt).style.display = 'none';
+document.getElementById(spin).style.display = 'block';
+document.getElementById(btn).style.pointerEvents = 'none';
+}
+function resetAuthButtons() {
+['regBtnText','regSpinner','regBtn','loginBtnText','loginSpinner','loginBtn'].forEach((id)=>{
+const el = document.getElementById(id);
+if (!el) return;
+if (id.endsWith('Text')) el.style.display = '';
+if (id.endsWith('Spinner')) el.style.display = 'none';
+if (id.endsWith('Btn')) el.style.pointerEvents = '';
+});
+}
+
+document.getElementById('formRegister').addEventListener('submit', async (e) => {
+e.preventDefault();
+const err = document.getElementById('regError');
+err.style.display = 'none';
+if (!appConfig.regEnabled) {
+err.textContent = 'New registrations are currently disabled by Admin.';
+err.style.display = 'block';
+return;
+}
+if (!document.getElementById('terms').checked) {
+showToast('Please accept DM PLAY terms', true);
+return;
+}
+const firstName = document.getElementById('regFirst').value.trim();
+const lastName = document.getElementById('regLast').value.trim();
+const mobile = document.getElementById('regMobile').value.trim();
+const password = document.getElementById('regPass').value;
+if (!/^[0-9]{10}$/.test(mobile)) {
+err.textContent = 'Please enter a valid 10-digit mobile number.';
+err.style.display = 'block';
+return;
+}
+if (getLocalRegisteredMobiles().includes(mobile)) {
+err.textContent = 'This mobile number is already registered once. Please use Sign In.';
+err.style.display = 'block';
+return;
+}
+
+showSpinner('regBtnText','regSpinner','regBtn');
+try {
+const userRef = doc(db, 'users', mobile);
+let existsInCloud = false;
+try {
+const snap = await getDoc(userRef);
+existsInCloud = snap.exists();
+} catch { existsInCloud = false; }
+
+if (existsInCloud) {
+markLocalRegisteredMobile(mobile);
+resetAuthButtons();
+err.textContent = 'One registration per mobile number is allowed. Please Sign In.';
+err.style.display = 'block';
+return;
+}
+
+const uid = await getNextSerialUID();
+const fullName = (firstName + ' ' + lastName).trim();
+const userRecord = {
+firstName, lastName, name: fullName, mobile, password, uid,
+status: 'active',
+registrationCount: 1,
+createdAt: new Date().toISOString()
+};
+localStorage.setItem('dmplay_account_' + mobile, JSON.stringify(userRecord));
+if (syncChannel) syncChannel.postMessage({ type: 'user_registered', user: userRecord });
+try { await setDoc(userRef, userRecord); } catch {}
+
+markLocalRegisteredMobile(mobile);
+currentUser = { name: fullName, mobile, uid };
+localStorage.setItem('dmplay_user', JSON.stringify(currentUser));
+showAuthSuccess('DM PLAY Account Created!', '100% Security Active');
+} catch (ex) {
+resetAuthButtons();
+err.textContent = 'Error: ' + ex.message;
+err.style.display = 'block';
+}
+});
+
+document.getElementById('formLogin').addEventListener('submit', async (e) => {
+e.preventDefault();
+const err = document.getElementById('loginError');
+err.style.display = 'none';
+if (!appConfig.loginEnabled) {
+err.textContent = 'Login is currently disabled by Admin.';
+err.style.display = 'block';
+return;
+}
+const mobile = document.getElementById('loginMobile').value.trim();
+const password = document.getElementById('loginPass').value;
+if (!/^[0-9]{10}$/.test(mobile)) {
+err.textContent = 'Please enter a valid 10-digit mobile number.';
+err.style.display = 'block';
+return;
+}
+showSpinner('loginBtnText','loginSpinner','loginBtn');
+try {
+let userData = null;
+try {
+const snap = await getDoc(doc(db, 'users', mobile));
+if (snap.exists()) userData = snap.data();
+} catch {}
+if (!userData) {
+const localAcc = localStorage.getItem('dmplay_account_' + mobile);
+if (localAcc) userData = JSON.parse(localAcc);
+}
+
+if (!userData || userData.password !== password) {
+resetAuthButtons();
+err.textContent = 'Invalid mobile number or password.';
+err.style.display = 'block';
+return;
+}
+if (userData.status === 'suspended') {
+resetAuthButtons();
+err.textContent = 'Your account has been suspended by Admin.';
+err.style.display = 'block';
+return;
+}
+
+markLocalRegisteredMobile(mobile);
+const updatedAcc = {
+...userData,
+loginCount: (userData.loginCount || 0) + 1,
+lastLoginAt: new Date().toISOString()
+};
+localStorage.setItem('dmplay_account_' + mobile, JSON.stringify(updatedAcc));
+try {
+await updateDoc(doc(db, 'users', mobile), {
+loginCount: updatedAcc.loginCount,
+lastLoginAt: updatedAcc.lastLoginAt
+});
+} catch {}
+
+currentUser = {
+name: updatedAcc.name || updatedAcc.firstName || 'User',
+mobile: updatedAcc.mobile,
+uid: updatedAcc.uid || '678900'
+};
+localStorage.setItem('dmplay_user', JSON.stringify(currentUser));
+showAuthSuccess('Welcome to ' + appConfig.appName + '!', 'Unlimited Login Verified');
+} catch (ex) {
+resetAuthButtons();
+err.textContent = 'Error: ' + ex.message;
+err.style.display = 'block';
+}
+});
+
+function showAuthSuccess(title, sub) {
+resetAuthButtons();
+showToast(title + ' • ' + sub);
+setTimeout(() => {
+document.getElementById('auth-screen').style.display = 'none';
+document.getElementById('app-screen').style.display = 'flex';
+applyUserToUI();
+loadUserPlan();
+startPlanWatcher();
+enginePro();
+}, 550);
+}
+
+function isPlanActive() {
+if (!planData) return false;
+if (!planData.active) return false;
+if (planData.planExpiry && Date.now() > planData.planExpiry) {
+planData.active = false;
+return false;
+}
+return true;
+}
+
+function hasAccessToEngine() {
+return isPlanActive() || (freeTrialEndTime && Date.now() < freeTrialEndTime);
+}
+
+function applyFreeTrialIfAvailable() {
+if (!currentUser) return;
+const key = 'dmplay_trial_' + currentUser.mobile;
+const stored = localStorage.getItem(key);
+if (stored) {
+const t = JSON.parse(stored);
+freeTrialUsed = true;
+freeTrialEndTime = t.end;
+}
+}
+
+function startFreeTrial() {
+if (freeTrialUsed && freeTrialEndTime && Date.now() < freeTrialEndTime) return true;
+if (freeTrialUsed && Date.now() >= freeTrialEndTime) return false;
+freeTrialUsed = true;
+freeTrialEndTime = Date.now() + 2 * 60 * 1000;
+localStorage.setItem('dmplay_trial_' + currentUser.mobile, JSON.stringify({ end: freeTrialEndTime }));
+return true;
+}
+
+async function loadUserPlan() {
+if (!currentUser) return;
+const localPlan = getLocalPlansMap()[currentUser.mobile] || null;
+let cloudPlan = null;
+try {
+const snap = await getDoc(doc(db, PLAN_DB, currentUser.mobile));
+if (snap.exists()) cloudPlan = snap.data();
+} catch {}
+const d = cloudPlan || localPlan;
+if (d) {
+planData = {
+active: Boolean(d.active),
+planName: d.planName || d.pendingPlan || 'No Plan',
+planPrice: d.planPrice || d.pendingPrice || 0,
+planDays: d.planDays || d.pendingDays || 0,
+planExpiry: d.planExpiry ? new Date(d.planExpiry).getTime() : null,
+utr: d.utr || d.pendingUtr || null,
+pendingStatus: d.pendingStatus || null
+};
+} else {
+planData = null;
+}
+refreshPlanUI();
+renderPayPlanHistory();
+historyItems = loadSavedPredHistory();
+renderHistoryAndStats();
+}
+
+function refreshPlanUI() {
+const active = isPlanActive();
+const trialActive = !active && freeTrialEndTime && Date.now() < freeTrialEndTime;
+
+document.getElementById('settings-plan-name').textContent = active
+? (planData.planName + ' (Active)')
+: ('Free Plan (Active)');
+
+document.getElementById('inj-top-badge').innerHTML = active ? '💎<br>Premium' : (trialActive ? 'Free<br>User' : 'Free<br>User');
+document.getElementById('inj-med-pill').innerHTML = active
+? `💎 ${planData.planName} <b>✓</b>`
+: (trialActive ? 'Free Plan <b>!</b>' : 'Free Plan <b>!</b>');
+document.getElementById('inj-plan-label').textContent = active
+? '📅 Plan: ' + planData.planName
+: (trialActive ? '📅 Plan: Free Plan' : '📅 Plan: No Active Plan');
+document.getElementById('inj-valid-label').textContent = active && planData.planExpiry
+? '⏱️ Valid Till: ' + formatDate(planData.planExpiry)
+: (trialActive ? '⏱️ Plan Status: ' + secondsToMmSs((freeTrialEndTime - Date.now())/1000) : '⏱️ Valid Till: Buy Plan to Activate');
+
+const statusPill = document.getElementById('inj-status-pill');
+statusPill.textContent = active ? 'ACTIVE' : ('FREE PLAN');
+statusPill.classList.toggle('inactive', !active && !trialActive);
+
+document.getElementById('inj-sys-plan').textContent = active ? planData.planName : ('Free Plan');
+document.getElementById('inj-sys-valid').textContent = active && planData.planExpiry ? formatDate(planData.planExpiry) : '--';
+
+const pw = document.getElementById('circle-power-btn');
+const powerText = document.getElementById('power-text');
+const powerSub = document.getElementById('power-sub');
+
+if (active) {
+if (injectorOn) { pw.classList.remove('off'); powerText.textContent = 'ON'; powerSub.textContent = 'Tap to Stop'; }
+else { pw.classList.add('off'); powerText.textContent = 'OFF'; powerSub.textContent = 'Tap to Start'; }
+} else if (trialActive) {
+pw.classList.remove('off'); powerText.textContent = injectorOn ? 'ON' : 'TRIAL';
+powerSub.textContent = 'Trial – ' + secondsToMmSs((freeTrialEndTime - Date.now())/1000);
+} else {
+pw.classList.add('off'); powerText.textContent = 'LOCKED';
+powerSub.textContent = freeTrialUsed ? 'Free Plan' : 'Buy Plan to Unlock';
+}
+
+const statusTag = document.getElementById('overlay-status-tag');
+const sysTitle = document.getElementById('sysTitle');
+const sysSub = document.getElementById('sysSub');
+const notActivePill = document.getElementById('notActivePill');
+
+if (active || trialActive) {
+statusTag.textContent = active ? 'Drag • Premium' : 'Drag • Free Trial';
+sysTitle.textContent = active ? planData.planName : 'Free Trial';
+sysSub.textContent = active ? ('Valid till ' + formatDate(planData.planExpiry)) : 'Free Plan active';
+notActivePill.textContent = 'Active ✓';
+} else {
+statusTag.textContent = 'Drag to Move • Ready';
+sysTitle.textContent = 'System Plan';
+sysSub.textContent = freeTrialUsed ? 'Trial expired. Buy a plan.' : 'Free Plan active.';
+notActivePill.textContent = 'Ready';
+}
+}
+
+function formatDate(ts) {
+if (!ts) return '--';
+return new Date(ts).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function secondsToMmSs(s) {
+if (s < 0) s = 0;
+const m = Math.floor(s / 60);
+const sec = Math.floor(s % 60);
+return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+let userUnsub = null, planUnsub = null, payUnsub = null;
+function startPlanWatcher() {
+if (planCheckInterval) clearInterval(planCheckInterval);
+if (userUnsub) { userUnsub(); userUnsub = null; }
+if (planUnsub) { planUnsub(); planUnsub = null; }
+if (payUnsub) { payUnsub(); payUnsub = null; }
+
+if (currentUser && currentUser.mobile) {
+try {
+userUnsub = onSnapshot(doc(db, 'users', currentUser.mobile), (snap) => {
+if (!snap.exists()) return;
+const u = snap.data();
+if (u.status === 'suspended') {
+showToast('Account suspended by Admin', true);
+document.getElementById('btn-logout').click();
+return;
+}
+if (u.name && u.name !== currentUser.name) {
+currentUser.name = u.name;
+localStorage.setItem('dmplay_user', JSON.stringify(currentUser));
+document.getElementById('card-user-name').textContent = u.name;
+}
+});
+planUnsub = onSnapshot(doc(db, PLAN_DB, currentUser.mobile), (snap) => {
+if (snap.exists()) {
+const d = snap.data();
+setLocalUserPlan(currentUser.mobile, d);
+planData = {
+active: Boolean(d.active),
+planName: d.planName || d.pendingPlan || 'No Plan',
+planPrice: d.planPrice || d.pendingPrice || 0,
+planDays: d.planDays || d.pendingDays || 0,
+planExpiry: d.planExpiry ? new Date(d.planExpiry).getTime() : null,
+utr: d.utr || d.pendingUtr || null,
+pendingStatus: d.pendingStatus || null
+};
+refreshPlanUI();
+}
+});
+const pq = query(collection(db, PAYMENT_DB), where('userMobile', '==', currentUser.mobile));
+payUnsub = onSnapshot(pq, (snap) => {
+const cloudPay = [];
+snap.forEach(d => cloudPay.push({ id: d.id, ...d.data() }));
+const m = new Map();
+getLocalPayments().forEach(x => m.set(x.id, x));
+cloudPay.forEach(x => m.set(x.id, x));
+saveLocalPayments(Array.from(m.values()));
+renderPayPlanHistory();
+});
+} catch {}
+}
+
+planCheckInterval = setInterval(async () => {
+if (currentUser) await loadUserPlan();
+if (freeTrialEndTime && Date.now() > freeTrialEndTime && !isPlanActive()) {
+injectorOn = false;
+refreshPlanUI();
+const overlay = document.getElementById('overlay-wrapper');
+if (document.getElementById('page-dmplay').classList.contains('active')) overlay.style.display = 'none';
+}
+}, 5000);
+}
+
+function setSoundState(on, notify = false) {
+soundEnabled = Boolean(on);
+soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+soundBtn.classList.toggle('muted', !soundEnabled);
+if (!soundEnabled && 'speechSynthesis' in window) {
+try { window.speechSynthesis.cancel(); } catch {}
+}
+if (notify) {
+showToast(soundEnabled ? 'Injector & Sound: ON 🔊' : 'Injector & Sound: OFF 🔇');
+}
+}
+
+document.getElementById('circle-power-btn').addEventListener('click', async () => {
+if (!isPlanActive()) {
+const trialOk = startFreeTrial();
+if (!trialOk) {
+showToast('No active plan. Please buy a premium plan.', true);
+openPlanModal();
+return;
+}
+injectorOn = true;
+setSoundState(true, false);
+showToast('⚡ Free trial started! (2 mins) • Sound ON');
+refreshPlanUI();
+await enginePro();
+return;
+}
+injectorOn = !injectorOn;
+setSoundState(injectorOn, false);
+refreshPlanUI();
+if (injectorOn) {
+showToast('Injector & Sound ON • Syncing Live API');
+await enginePro();
+} else {
+showToast('Injector & Sound OFF');
+}
+});
+
+function getColorFromNumber(num) {
+const n = Number(num);
+if (n === 0 || n === 5) return 'violet';
+return [1, 3, 7, 9].includes(n) ? 'green' : 'red';
+}
+function getSizeFromNumber(num) { return Number(num) >= 5 ? 'BIG' : 'SMALL'; }
+function getModeShort(sec = currentIntervalSec) {
+if (sec === 30) return '30S';
+if (sec === 180) return '3M';
+if (sec === 300) return '5M';
+return '1M';
+}
+function getSecondsLeftInCurrentCycle(sec = currentIntervalSec) {
+const nowSec = Math.floor(Date.now() / 1000);
+const rem = sec - (nowSec % sec);
+return rem === 0 ? sec : rem;
+}
+function formatRecordDateTime(item) {
+if (item && item.endTime) return item.endTime;
+const now = new Date();
+return now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ' ' +
+now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+function toFiveDigitPeriod(rawIssue, fallbackIndex = 0) {
+const digits = String(rawIssue || '').replace(/\D/g, '');
+if (digits.length >= 5) return digits.slice(-5);
+if (digits.length > 0) return digits.padStart(5, '0');
+return String(10248 + fallbackIndex).slice(-5);
+}
+
+async function enginePro() {
+try {
+const r = await fetch(`https://draw.ar-lottery01.com/WinGo/${currentApiType}/GetHistoryIssuePage.json?t=${Date.now()}`);
+const data = await r.json();
+const list = data?.data?.list;
+if (!Array.isArray(list) || !list.length) return;
+
+let savedHist = loadSavedPredHistory();
+let changed = false;
+
+for (const curr of list) {
+const p5 = toFiveDigitPeriod(curr.issueNumber, 0);
+const pending = pendingPredictionsMap[p5];
+if (pending && !savedHist.some(h => h.period5 === p5)) {
+const actualNum = Number(curr.number);
+const actualSize = getSizeFromNumber(actualNum);
+const actualColor = getColorFromNumber(actualNum);
+const isJackpot = String(actualNum) === String(pending.number);
+const isWin = !isJackpot && (actualSize === pending.size);
+
+savedHist.unshift({
+period5: p5,
+actualNum,
+actualSize,
+actualColor,
+predictedNum: pending.number,
+predictedSize: pending.size,
+mode: pending.mode,
+timeText: formatRecordDateTime(curr),
+isJackpot,
+isWin: isJackpot || isWin
+});
+delete pendingPredictionsMap[p5];
+changed = true;
+
+if (isJackpot) {
+showToast(`🎉 JACKPOT! Number ${actualNum} matched!`);
+speakResultAlert(`Jackpot! Number ${actualNum} matched`);
+} else if (isWin) {
+showToast(`✅ WIN! ${actualSize} matched!`);
+speakResultAlert(`Win! ${actualSize} matched`);
+}
+}
+}
+
+if (changed) savePredHistory(savedHist);
+historyItems = savedHist;
+renderHistoryAndStats();
+
+const latest = list[0];
+const lastNum = Number(latest.number);
+const nextFullIssue = String(BigInt(latest.issueNumber) + 1n);
+const nextNum = (lastNum + 4) % 10;
+const nextIssue5 = toFiveDigitPeriod(nextFullIssue, 0);
+latestPrediction = {
+issue: nextIssue5,
+size: getSizeFromNumber(nextNum),
+number: String(nextNum),
+backup: String((nextNum + 5) % 10),
+mode: getModeShort(currentIntervalSec)
+};
+
+if (hasAccessToEngine() && injectorOn) {
+pendingPredictionsMap[nextIssue5] = { ...latestPrediction };
+}
+updateOverlaySignalUI();
+} catch (err) {
+console.warn('enginePro fetch issue:', err);
+}
+}
+window.enginePro = enginePro;
+
+function updateOverlaySignalUI() {
+const modeStr = getModeShort(currentIntervalSec);
+const secsLeft = getSecondsLeftInCurrentCycle(currentIntervalSec);
+document.querySelectorAll('.round-val').forEach(el => el.textContent = latestPrediction ? ('#' + latestPrediction.issue) : '#00000');
+document.querySelectorAll('.timer-val').forEach(el => el.textContent = secondsToMmSs(secsLeft));
+document.querySelectorAll('.mode-val').forEach(el => el.textContent = modeStr);
+
+if (!hasAccessToEngine() || !injectorOn || !latestPrediction) {
+document.getElementById('n2').textContent = '?';
+document.getElementById('pred-big-box').classList.remove('highlighted', 'dimmed');
+document.getElementById('pred-small-box').classList.remove('highlighted', 'dimmed');
+
+return;
+}
+
+const isBig = latestPrediction.size === 'BIG';
+document.getElementById('n2').textContent = latestPrediction.number;
+document.getElementById('pred-big-box').classList.toggle('highlighted', isBig);
+document.getElementById('pred-big-box').classList.toggle('dimmed', !isBig);
+document.getElementById('pred-small-box').classList.toggle('highlighted', !isBig);
+document.getElementById('pred-small-box').classList.toggle('dimmed', isBig);
+
+speakPrediction(latestPrediction);
+}
+
+setInterval(() => {
+const secsLeft = getSecondsLeftInCurrentCycle(currentIntervalSec);
+document.querySelectorAll('.timer-val').forEach(el => el.textContent = secondsToMmSs(secsLeft));
+if (secsLeft === currentIntervalSec) enginePro();
+}, 1000);
+
+function renderHistoryAndStats() {
+const listEl = document.getElementById('history-list');
+if (!historyItems.length) {
+listEl.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:14px 0">No history records available.</p>';
+return;
+}
+let wins = 0, losses = 0, bigCount = 0, smallCount = 0;
+listEl.innerHTML = historyItems.map(item => {
+if (item.isWin) wins++; else losses++;
+if (item.actualSize === 'BIG') bigCount++; else smallCount++;
+const dotClass = item.actualColor === 'violet' ? 'dot-violet' : (item.actualColor === 'green' ? 'dot-green' : 'dot-red');
+const pillClass = item.actualSize === 'BIG' ? 'pill-big' : 'pill-small';
+const badgeHtml = item.isJackpot
+? `<span class="jp-badge">JACKPOT #${item.actualNum}</span>`
+: (item.isWin ? `<span class="wl-badge wl-win">WIN</span>` : `<span class="wl-badge wl-loss">LOSS</span>`);
+
+return `<div class="hist-row">
+<div class="hist-left">
+<div class="hist-num-dot ${dotClass}">${item.actualNum}</div>
+<div class="hist-period-wrap">
+<div class="hist-period-num">Period #${item.period5}</div>
+<div class="hist-mode">${item.timeText} • ${item.mode}</div>
+</div>
+</div>
+<div class="hist-right">
+<span class="hist-pill ${pillClass}">${item.actualSize}</span>
+${badgeHtml}
+</div>
+</div>`;
+}).join('');
+const total = wins + losses;
+document.getElementById('ana-wins').textContent = wins;
+document.getElementById('ana-loss').textContent = losses;
+document.getElementById('ana-rate').textContent = (total > 0 ? Math.round((wins / total) * 100) : 0) + '%';
+document.getElementById('ana-bs').textContent = `${bigCount} / ${smallCount}`;
+}
+
+document.querySelectorAll('.stats-tab-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+document.querySelectorAll('.stats-tab-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+const tab = btn.dataset.stab;
+document.getElementById('history-list').style.display = tab === 'history' ? 'flex' : 'none';
+document.getElementById('analysis-panel').style.display = tab === 'analysis' ? 'block' : 'none';
+document.getElementById('pay-history-panel').style.display = tab === 'payhistory' ? 'flex' : 'none';
+if (tab === 'payhistory') renderPayPlanHistory();
+});
+});
+
+document.querySelectorAll('.inj-timer-btn').forEach(btn => {
+btn.addEventListener('click', async () => {
+document.querySelectorAll('.inj-timer-btn').forEach(b => b.classList.remove('sel'));
+btn.classList.add('sel');
+currentIntervalSec = parseInt(btn.dataset.sec, 10);
+currentApiType = btn.dataset.api;
+showToast('Timer synced: ' + btn.dataset.label);
+updateOverlaySignalUI();
+await enginePro();
+});
+});
+
+function getGiftClaimKey() { return 'dmplay_gift_claims_' + (currentUser ? currentUser.mobile : 'guest'); }
+function loadGiftClaimHistory() {
+try { return JSON.parse(localStorage.getItem(getGiftClaimKey()) || '[]'); } catch { return []; }
+}
+function saveGiftClaimHistory(arr) {
+localStorage.setItem(getGiftClaimKey(), JSON.stringify(arr));
+}
+
+function renderGiftSection() {
+const listWrap = document.getElementById('gift-copy-list');
+const histWrap = document.getElementById('gift-claim-history');
+if (!listWrap || !histWrap) return;
+const claims = loadGiftClaimHistory();
+const claimedCodes = new Set(claims.map(c => c.code));
+const activeGifts = (appConfig.gifts || []).filter(g => g.enabled !== false);
+
+listWrap.innerHTML = activeGifts.map(g => {
+const isClaimed = claimedCodes.has(g.code);
+return `<div class="gift-code-row">
+<div class="gift-code-meta">
+<span class="gift-code-val">🎟️ ${g.code}</span>
+<span class="gift-code-desc">${g.reward}</span>
+</div>
+<button class="gift-copy-btn ${isClaimed ? 'claimed' : ''}" data-code="${g.code}" data-reward="${g.reward}">
+${isClaimed ? 'Claimed ✓' : 'Copy'}
+</button>
+</div>`;
+}).join('') || '<p style="font-size:12px;color:#64748b">No active gift codes right now.</p>';
+
+listWrap.querySelectorAll('.gift-copy-btn').forEach(b => {
+b.addEventListener('click', () => {
+const code = b.dataset.code, reward = b.dataset.reward;
+if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+const existing = loadGiftClaimHistory();
+if (!existing.some(x => x.code === code)) {
+existing.unshift({ code, reward, claimedAt: new Date().toLocaleString('en-IN') });
+saveGiftClaimHistory(existing);
+}
+showToast('Copied & Claimed: ' + code);
+renderGiftSection();
+});
+});
+
+histWrap.innerHTML = claims.length ? claims.map(c => `<div class="gift-hist-item">
+<div><strong style="font-size:12px">${c.code}</strong><div style="font-size:10px;color:#64748b">${c.reward}</div></div>
+<span style="font-size:10px;color:#0284c7;font-weight:700">${c.claimedAt}</span>
+</div>`).join('') : '<p style="font-size:12px;color:#64748b;text-align:center;padding:8px 0">No gift codes claimed yet.</p>';
+}
+
+const pages = document.querySelectorAll('.page');
+function showPage(id) {
+pages.forEach(p => p.classList.remove('active'));
+const pg = document.getElementById(id);
+if (pg) pg.classList.add('active');
+if (id === 'subpage-notifications') renderGiftSection();
+if (id === 'subpage-help') renderUserSupportTickets();
+if (id === 'page-stats') { enginePro(); renderPayPlanHistory(); }
+const overlay = document.getElementById('overlay-wrapper');
+overlay.style.display = (id === 'page-dmplay' && showFloatBox && hasAccessToEngine()) ? 'block' : 'none';
+updateOverlaySignalUI();
+}
+
+document.querySelectorAll('.nav-btn[data-target]').forEach(btn => {
+btn.addEventListener('click', () => {
+document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+showPage(btn.dataset.target);
+});
+});
+document.getElementById('btn-home-nav').addEventListener('click', () => document.querySelector('.nav-btn[data-target="page-dmplay"]').click());
+document.querySelectorAll('[data-subpage]').forEach(el => el.addEventListener('click', () => showPage(el.dataset.subpage)));
+document.querySelectorAll('[data-back]').forEach(el => el.addEventListener('click', () => showPage(el.dataset.back)));
+
+document.getElementById('btn-logout').addEventListener('click', () => {
+localStorage.removeItem('dmplay_user');
+currentUser = null; planData = null; injectorOn = false; freeTrialUsed = false; freeTrialEndTime = null;
+document.getElementById('app-screen').style.display = 'none';
+document.getElementById('auth-screen').style.display = 'flex';
+showToast('Logged out');
+});
+
+document.getElementById('copy-uid-btn').addEventListener('click', () => {
+const uid = document.getElementById('card-user-uid').textContent;
+if (navigator.clipboard) navigator.clipboard.writeText(uid).catch(() => {});
+showToast('UID Copied: ' + uid);
+});
+
+function applyUserToUI() {
+if (!currentUser) return;
+document.getElementById('card-user-name').textContent = currentUser.name;
+document.getElementById('card-user-mobile').textContent = '+91 ' + currentUser.mobile;
+document.getElementById('card-user-uid').textContent = currentUser.uid;
+applyFreeTrialIfAvailable();
+renderGiftSection();
+renderUserSupportTickets();
+renderPayPlanHistory();
+}
+
+let floatOn = true;
+document.getElementById('toggle-float-btn').addEventListener('click', () => {
+floatOn = !floatOn; showFloatBox = floatOn;
+document.getElementById('toggle-float-btn').textContent = floatOn ? 'ON' : 'OFF';
+document.getElementById('toggle-float-btn').style.background = floatOn ? '#0284c7' : '#94a3b8';
+showToast('Floating AI Box: ' + (floatOn ? 'ON' : 'OFF'));
+});
+
+document.getElementById('closeOverlayBtn').addEventListener('click', () => document.getElementById('overlay-wrapper').style.display = 'none');
+document.getElementById('ctaBtn').addEventListener('click', openPlanModal);
+
+const planModal = document.getElementById('plan-modal');
+
+function buildUpiUri(amount) {
+return `upi://pay?pa=${encodeURIComponent(appConfig.upiId)}&pn=${encodeURIComponent(appConfig.appName)}&am=${encodeURIComponent(String(amount))}&cu=INR`;
+}
+
+function renderPlanQrCode(amount) {
+const container = document.getElementById('qr-code-container');
+const uri = buildUpiUri(amount);
+container.innerHTML = '';
+if (typeof window.QRCode === 'function') {
+const qrHolder = document.createElement('div');
+container.appendChild(qrHolder);
+new window.QRCode(qrHolder, { text: uri, width: 158, height: 158, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: window.QRCode.CorrectLevel.M });
+}
+}
+
+function syncPaymentStepUI() {
+document.getElementById('summary-plan-name').textContent = selectedPlan.name;
+document.getElementById('summary-plan-days').textContent = selectedPlan.days + ' Days';
+document.getElementById('summary-plan-price').textContent = '₹' + selectedPlan.price;
+document.getElementById('qr-plan-label').textContent = `${selectedPlan.name} • ${selectedPlan.days} Days`;
+document.getElementById('qr-amount-chip').textContent = 'Exact Amount: ₹' + selectedPlan.price;
+document.getElementById('upi-deep-link').href = buildUpiUri(selectedPlan.price);
+document.getElementById('upi-deep-link').textContent = `💸 Pay ₹${selectedPlan.price} via UPI App`;
+renderPlanQrCode(selectedPlan.price);
+}
+
+function openPlanModal() {
+planModal.classList.add('show');
+setPlanStep(1);
+renderDynamicPlans();
+syncPaymentStepUI();
+}
+window.openPlanModal = openPlanModal;
+document.getElementById('btn-upgrade').addEventListener('click', openPlanModal);
+document.getElementById('inj-plan-details').addEventListener('click', openPlanModal);
+document.getElementById('inj-renew-btn').addEventListener('click', openPlanModal);
+document.getElementById('tile-premium').addEventListener('click', openPlanModal);
+document.getElementById('close-plan-modal').addEventListener('click', () => planModal.classList.remove('show'));
+
+function setPlanStep(n) {
+document.querySelectorAll('.pm-step-pane').forEach(p => p.classList.toggle('active', parseInt(p.dataset.pane, 10) === n));
+document.querySelectorAll('.pm-step-dot').forEach(d => {
+const dn = parseInt(d.dataset.step, 10);
+d.classList.toggle('active', dn === n);
+d.classList.toggle('done', dn < n);
+});
+}
+
+document.getElementById('btn-go-pay').addEventListener('click', () => { setPlanStep(2); syncPaymentStepUI(); });
+document.getElementById('btn-back-to-plans').addEventListener('click', () => setPlanStep(1));
+
+const utrInput = document.getElementById('utr-input');
+const utrCount = document.getElementById('utr-digit-count');
+const utrError = document.getElementById('utr-error');
+
+function sanitize12DigitUtr() {
+const cleaned = utrInput.value.replace(/\D/g, '').slice(0, 12);
+if (utrInput.value !== cleaned) utrInput.value = cleaned;
+utrCount.textContent = `${cleaned.length} / 12`;
+if (cleaned.length === 12) { utrInput.classList.remove('error'); utrError.classList.remove('show'); }
+}
+utrInput.addEventListener('input', sanitize12DigitUtr);
+
+document.getElementById('btn-activate-plan').addEventListener('click', async () => {
+sanitize12DigitUtr();
+const utr = utrInput.value.trim();
+if (!/^\d{12}$/.test(utr)) {
+utrInput.classList.add('error'); utrError.classList.add('show');
+showToast('Enter exact 12-digit UTR number', true);
+return;
+}
+if (!currentUser) { showToast('Please login first', true); return; }
+
+const btn = document.getElementById('btn-activate-plan');
+const loading = document.getElementById('verify-loading');
+const txt = document.getElementById('verify-btn-text');
+txt.style.display = 'none'; loading.classList.add('show'); btn.disabled = true;
+
+const submittedIso = new Date().toISOString();
+const paymentRecord = {
+id: currentUser.mobile + '_' + Date.now(),
+userMobile: currentUser.mobile, userName: currentUser.name, uid: currentUser.uid,
+planName: selectedPlan.name, planPrice: selectedPlan.price, planDays: selectedPlan.days,
+utr: utr, status: 'pending', submittedAt: submittedIso
+};
+
+const localPayments = getLocalPayments();
+localPayments.unshift(paymentRecord);
+saveLocalPayments(localPayments);
+setLocalUserPlan(currentUser.mobile, {
+pendingUtr: utr, pendingPlan: selectedPlan.name, pendingPrice: selectedPlan.price,
+pendingDays: selectedPlan.days, pendingStatus: 'pending', active: false
+});
+
+if (syncChannel) syncChannel.postMessage({ type: 'payment_submitted', payment: paymentRecord });
+try {
+await setDoc(doc(db, PAYMENT_DB, paymentRecord.id), paymentRecord);
+await setDoc(doc(db, PLAN_DB, currentUser.mobile), {
+pendingUtr: utr, pendingPlan: selectedPlan.name, pendingPrice: selectedPlan.price,
+pendingDays: selectedPlan.days, pendingStatus: 'pending', active: false
+}, { merge: true });
+} catch (err) {
+console.error('Firestore payment error:', err);
+showToast('Cloud sync error: ' + (err.code || err.message), true);
+}
+
+renderPayPlanHistory();
+document.getElementById('success-plan-name').textContent = selectedPlan.name;
+document.getElementById('success-plan-price').textContent = '₹' + selectedPlan.price;
+document.getElementById('success-plan-utr').textContent = utr;
+utrInput.value = ''; sanitize12DigitUtr();
+setPlanStep(3); showToast('12-digit UTR submitted ✅');
+txt.style.display = ''; loading.classList.remove('show'); btn.disabled = false;
+});
+
+document.getElementById('btn-done-plan').addEventListener('click', () => {
+planModal.classList.remove('show'); loadUserPlan(); startPlanWatcher();
+});
+
+(function init() {
+loadCentralConfig();
+updateLiveUsersDisplay();
+renderGiftSection();
+syncPaymentStepUI();
+renderPayPlanHistory();
+enginePro();
+
+try {
+onSnapshot(collection(db, SUPPORT_DB), snap => {
+const arr = []; snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+const m = new Map();
+[...arr, ...getLocalTickets()].forEach(x => m.set(x.id, x));
+saveLocalTickets(Array.from(m.values()));
+renderUserSupportTickets();
+renderUnifiedAdmin();
+});
+} catch {}
+
+window.openAdminPanel = function() {
+  uaOverlay.classList.add('show');
+  renderUnifiedAdmin();
+};
+if (new URLSearchParams(location.search).get('admin') === '1') {
+  setTimeout(() => {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app-screen').style.display = 'flex';
+    uaOverlay.classList.add('show');
+    renderUnifiedAdmin();
+  }, 150);
+}
+
+const saved = localStorage.getItem('dmplay_user');
+if (saved) {
+try {
+currentUser = JSON.parse(saved);
+applyUserToUI();
+document.getElementById('auth-screen').style.display = 'none';
+document.getElementById('app-screen').style.display = 'flex';
+loadUserPlan().then(() => startPlanWatcher());
+} catch { localStorage.removeItem('dmplay_user'); }
+}
+})();
+</script>
+</body>
+</html>
